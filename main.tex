@@ -1,0 +1,459 @@
+\documentclass[12pt,letterpaper,oneside]{report}
+\usepackage[margin=1in,includefoot,footskip=0.42in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,tabularx,setspace}
+\usepackage[font={small,singlespacing},labelfont=bf,position=bottom]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\renewcommand{\contentsname}{Table of Contents}
+\makeatletter
+% Keep the report's heading sizes close to its 12-pt body.
+\newcommand{\reportchapterstyle}{\normalfont\bfseries\fontsize{14}{17}\selectfont}
+\newcommand{\reportsectionstyle}{\normalfont\bfseries\fontsize{12}{15}\selectfont}
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{18pt}%
+  {\parindent\z@\raggedright\reportchapterstyle
+    \ifnum\c@secnumdepth>\m@ne \@chapapp\space\thechapter\par\vskip 5pt\fi
+    \interlinepenalty\@M #1\par\nobreak\vskip 18pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{18pt}%
+  {\parindent\z@\raggedright\reportchapterstyle
+    \interlinepenalty\@M #1\par\nobreak\vskip 18pt}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.7ex \@plus -1ex \@minus -.2ex}{1.4ex \@plus .2ex}{\reportsectionstyle}}
+% Space entries apart but keep wrapped titles single-spaced and indented.
+\newcommand{\reporttableofcontents}{%
+  \begingroup\singlespacing
+  \renewcommand{\l@chapter}[2]{%
+    \addvspace{.72\baselineskip}%
+    \@dottedtocline{0}{0pt}{1.5em}{\bfseries ##1}{##2}}%
+  \let\reportl@section\l@section
+  \renewcommand{\l@section}[2]{%
+    \addvspace{.38\baselineskip}\reportl@section{##1}{##2}}%
+  \tableofcontents
+  \endgroup}
+\makeatother
+\newcommand{\reporttitle}{Multimodal Atomic Force Microscopy for High-Aspect-Ratio Trench Metrology, Torsional Sidewall Characterization, and Subsurface Defect Detection}
+\newcommand{\reportauthor}{Eric Chen}
+\newcommand{\reportdegree}{Master of Science in Engineering}
+\newcommand{\reportabbrev}{MSE}
+\newcommand{\reportadvisor}{Fangzhou Xia}
+\newcommand{\othermember}{Shayan Byrappa}
+\newcommand{\reportdate}{December 2026}
+\newcommand{\mv}{\,\mathrm{mV}}
+\newcommand{\vv}{\,\mathrm{V}}
+\newcommand{\panel}[1]{\textbf{(#1)}}
+\renewcommand{\bibname}{References}
+\hypersetup{pdftitle={\reporttitle},pdfauthor={\reportauthor}}
+
+\begin{document}
+\pagenumbering{arabic}
+\pagestyle{plain}
+\onehalfspacing
+
+\vspace*{\fill}
+\begin{center}
+Copyright\\
+by\\
+\reportauthor\\
+2026
+\end{center}
+\vspace*{\fill}
+\clearpage
+
+\begin{center}
+The Report Committee for \reportauthor{} certifies that this is the approved version of the following report:
+
+\vspace{0.55in}
+\begin{doublespace}
+\textbf{\reporttitle}
+\end{doublespace}
+\end{center}
+\vspace{0.55in}
+\noindent\hfill\begin{minipage}{0.57\linewidth}
+\textbf{SUPERVISING COMMITTEE:}\\[0.2in]
+\reportadvisor, Supervisor\\
+\othermember
+\end{minipage}
+\clearpage
+
+\begin{center}
+\vspace*{0.45in}
+\begin{doublespace}
+\textbf{\reporttitle}
+\end{doublespace}
+\vspace{0.55in}
+by\\
+\reportauthor
+
+\vspace{0.55in}
+Report\\
+Presented to the Faculty\\
+of The University of Texas at Austin\\
+in Partial Fulfillment\\
+of the Requirements\\
+for the Degree of\\
+\reportdegree
+
+\vfill
+The University of Texas at Austin\\
+\reportdate
+\end{center}
+\clearpage
+
+\chapter*{Acknowledgments}
+I thank Fangzhou Xia for faculty supervision, Shayan Byrappa for industry guidance, and members of the MINIMAX Laboratory for discussions and research support. I thank Andrew Gray from Michael Cullinan's laboratory for providing the trench samples, and Samsung for supporting the project. I also acknowledge the Semiconductor Science and Engineering program at The University of Texas at Austin.
+
+\clearpage
+\begin{center}
+\begin{doublespace}
+\textbf{\reporttitle}
+\end{doublespace}
+by\\
+\reportauthor, \reportabbrev\\
+The University of Texas at Austin, 2026\\
+SUPERVISOR: \reportadvisor
+\end{center}
+\vspace{1em}
+\begin{doublespace}
+\indent This report covers three projects in scanning probe metrology for semiconductor structures: deep trench profiling, torsional sidewall tracking, and instrument development for subsurface inspection. Tapping-mode imaging with a high-aspect-ratio AR5T-NCHR tip resolved a trench floor at an apparent depth of \(1.63\,\mu\mathrm{m}\) (apparent depth-to-width ratio: 0.29). A narrower section in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above that reference in both scan directions. For torsional-mode sidewall imaging, a LabVIEW Real-Time application coordinated instrument operation while an FPGA controller adjusted the lateral scanner command to regulate torsional amplitude. A fixed-height trial averaged 80.15\% of its pre-transition amplitude against an 80\% target. Later tests with an unmodified AR5T-NCHR showed lateral correction and near-zero signed amplitude error, demonstrating successful feedback and stable lateral tracking over portions of the measured descent along the Z-axis. A calibrated sidewall profile has yet to be established. Separate fabrication trials formed laterally extended platinum features on Multi75GD-G and AR5T-NCHR tips for future testing. For subsurface inspection, a scanning microwave microscopy circuit board was fabricated and soldered. Wire bonding and impedance matching remain in progress; subsurface defect detection has not yet been demonstrated.
+\end{doublespace}
+\clearpage
+
+\reporttableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+
+\chapter{Introduction}
+\label{ch:intro}
+
+Trench width, depth, and sidewall shape describe different aspects of a recessed semiconductor structure. An image of the surface surrounding a trench can locate the opening without establishing whether a probe reached the floor or followed either wall. Atomic force microscopy (AFM) measures surface relief, but probe geometry, scanner calibration, and feedback direction limit the interpretation of steep features \cite{Dixson2018,Villarrubia1997}. Subsurface inspection poses a separate challenge because buried features may have no visible surface relief. Scanning microwave microscopy (SMM) probes local electrical contrast through changes in the microwave signal reflected from the tip--sample system \cite{Shan2024}.
+
+The Nanosurf DriveAFM experiments address two tasks: profiling deep trenches with a high-aspect-ratio probe and developing torsional sidewall tracking through lateral feedback and probe modification. A separate effort focuses on developing scanning microwave microscopy instrumentation for eventual subsurface defect detection.
+
+Each objective requires different evidence. A tapping map shows the apparent height surface accessible to the tip. Sustained torsional feedback shows that a controller can maintain a chosen interaction during motion, whereas determining wall geometry also requires synchronized position measurements and checks for scanner and probe artifacts. In SMM, assembly establishes hardware progress; calibrated reflection and spatial electrical contrast require separate tests. The following chapters document those stages and the remaining validation.
+
+\chapter{Deep-Trench Imaging with High-Aspect-Ratio Tips}
+\label{ch:trench}
+\section{Measurement principle and channels}
+
+In tapping mode, the photothermally excited cantilever oscillates near a flexural resonance, and the native Z-axis loop adjusts the height to maintain the detected amplitude near a setpoint. During a raster along the X- and Y-axes, the resulting vertical motion supplies height information for topography \cite{NanosurfAFM}. The earlier AR5T-NCHR imaging experiments used a flexural resonance near 314 kHz, a line rate near 0.5 Hz, and a nominal 80\% amplitude setpoint. The November 11 scans used different settings, as recorded in their native data files and reported in Sec.~\ref{sec:trench_access}.
+
+The topography channel is a height estimate indexed by raster coordinates. The \emph{Z-Controller Out} channel is the output of the native Z-axis feedback loop. A command expressed in units of length does not give independent position readback. This distinction matters during external scanner control, when the cRIO supplies its own commands. Raw tapping-mode topography is the starting point for the trench-depth analysis; position readback with calibration is used to verify externally commanded Z-axis motion \cite{NanosurfAFM,NanosurfScript}. No specific internal topography-channel implementation is assumed across instrument and software configurations.
+
+\section{Tapping-mode trench topography}
+
+The earlier tapping overview in Fig.~\ref{fig:trench} shows elongated recessed features, including a narrow central trench. The tilted-sample zoom illustrates part of a trench edge accessible from above under the tapping conditions. These images establish imaging of recessed regions and adjacent top land. They do not provide a torsional wall map or an independently verified limit on floor access.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{trench_pair.png}
+\caption[Earlier tapping-mode trench images]{Earlier tapping-mode views: trench overview with the original profile cursor (left), and detail of the boxed trench-edge region from tilted-sample tapping data (right). Neither image is a torsional measurement.}
+\label{fig:trench}
+\end{figure}
+
+\section{Effect of opening width on trench access}
+\label{sec:trench_access}
+
+Figure~\ref{fig:trench_access} shows two tapping-mode scans of trenches with different opening widths. Both scans used \(200\times200\) samples over \(25\,\mu\mathrm{m}\) across the trench (X-axis) and \(80\,\mu\mathrm{m}\) along it (Y-axis), with nominal sample spacings of \(0.125\) and \(0.400\,\mu\mathrm{m}\), respectively. The line rate was \(0.100\,\mathrm{Hz}\), the drive frequency \(314.373\,\mathrm{kHz}\), and the drive setting \(0.523\,\mathrm{V}\). The detected free amplitude and Z-loop setpoint were \(0.266\) and \(0.160\,\mathrm{V}\), respectively, giving a 60\% setpoint. The topography used internal Z fusion with fast Z excluded.
+
+The analysis used the calibrated \emph{Topography} channel. For each transverse line and each direction, a linear reference fitted to the two outer regions of the top surface (\(x\leq4\,\mu\mathrm{m}\) and \(x\geq20\,\mu\mathrm{m}\)) was subtracted. The apparent width \(w_{0.20}\) is the distance between the two interpolated crossings \(0.20\,\mu\mathrm{m}\) below the top surface. This fixed offset places both crossings below the small height fluctuations on the adjacent top surface and gives a consistent width definition across profiles. Apparent depth \(h_{\mathrm{app}}\) is the median depth of the consecutive native samples within \(50\,\mathrm{nm}\) of the line minimum. A floor-plateau candidate required at least four such samples in each direction and forward/reverse depths agreeing within \(50\,\mathrm{nm}\). The \(50\,\mathrm{nm}\) band exceeded the shoulder residual standard deviation on all lines (at most \(13\,\mathrm{nm}\)).
+
+\begin{figure}[!p]
+\centering
+\includegraphics[width=\linewidth]{trench_access_nhf.pdf}
+\caption[Trench access in two November 11 tapping scans]{Full forward topography maps share the same spatial and height scales. Scan~1 contains the two marked cuts: (A) a resolved floor plateau at \(y=8.2\,\mu\mathrm{m}\) and (B) an early turnback at \(y=77.4\,\mu\mathrm{m}\). Scan~2 provides the narrower comparison. Solid traces show forward data; black dashed traces show the corresponding reverse cuts. The gray dotted line is the scan~1 plateau reference, and filled markers identify the near-bottom forward samples.}
+\label{fig:trench_access}
+\end{figure}
+
+\begin{table}[!p]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Cut & \(w_{0.20}\) (\(\mu\mathrm{m}\)) & \(h_{\mathrm{app}}\) (\(\mu\mathrm{m}\)) & \(n\) \\
+\midrule
+A: Resolved floor & 5.63 / 5.64 & 1.632 / 1.631 & 10 / 10 \\
+B: Early turnback & 4.54 / 4.54 & 1.476 / 1.469 & 1 / 1 \\
+\bottomrule
+\end{tabular}
+\caption[Apparent widths and depths of the selected trench cuts]{Apparent widths and depths of the two cuts marked in Fig.~\ref{fig:trench_access}. Values separated by a slash are forward/reverse. \(n\) counts consecutive native samples in the near-bottom band.}
+\label{tab:trench_cuts}
+\end{table}
+\clearpage
+
+Scan~1 had 123 of 200 paired lines meeting the plateau criterion. Their median forward depth, \(1.631\,\mu\mathrm{m}\), provides an internal floor reference. Cut A matches it and resolves ten consecutive near-bottom samples in each direction. The narrower cut B has a single lowest sample in each direction and turns upward \(0.155\)--\(0.162\,\mu\mathrm{m}\) above the reference (Table~\ref{tab:trench_cuts}). A single near-bottom pixel alone cannot distinguish a missed floor from a floor too narrow to sample; the depth deficit in both directions is the additional evidence for early turnback here. Across all 200 lines, scan~2 had a smaller median forward apparent width (3.42 versus \(5.16\,\mu\mathrm{m}\) in scan~1) and a smaller median reached depth (1.06 versus \(1.63\,\mu\mathrm{m}\)). None of its 200 paired lines met the plateau criterion.
+
+The apparent depth-to-width ratio is about 0.29 at cut A in both scan directions:
+\begin{equation}
+    R_{\mathrm{app}}(y)=h_{\mathrm{app}}(y)/w_{0.20}(y).
+\end{equation}
+The width is measured on a tip-convolved profile and depends on the contour convention. A value computed from an early turnback is a reached-depth ratio, not the fabricated trench aspect ratio.
+
+Probe clearance provides a simple test of whether a cut can represent the full trench depth. For an ideal centered conical tip with effective apex half-width $r_0$ and shank half-angle $\beta$, the half-width a distance $h$ above the apex is approximated by $r_0+h\tan\beta$. In a vertical trench of opening width $w$ and physical depth $H$, geometric access requires
+\begin{equation}
+    2(r_0+h\tan\beta)\leq w,\qquad
+    h\leq\min\!\left[H,\frac{w/2-r_0}{\tan\beta}\right],
+    \quad w>2r_0.
+    \label{eq:clearance}
+\end{equation}
+This idealization illustrates why a smaller shank angle can increase accessible depth at the same opening width. The actual tip envelope, mounting angle, and local wall slope determine clearance in the experiment. Equation~\eqref{eq:clearance} is a geometric bound for the model, not a correction applied to the measured profiles \cite{Villarrubia1997,Dixson2018}.
+
+The reduced depth and loss of the plateau in the narrower sections are consistent with restricted probe clearance or loss of vertical tracking under the chosen scan conditions. Near the turn in cut B, the recorded Z-controller input departed from its setpoint by up to \(7.7\,\mathrm{mV}\) forward and \(5.5\,\mathrm{mV}\) in reverse within three samples of the minimum, consistent with a tracking transient. The files contain no explicit retract-event record, so the data do not distinguish a programmed retraction from feedback response or probe geometry. An independent depth reference, such as a registered cross section, would be needed to establish absolute floor depth and rule out actual depth variation between trenches.
+
+\chapter{Torsional-Mode Sidewall Imaging: Feedback and Probe Development}
+\label{ch:sidewall}
+\section{Torsional sensing and lateral feedback}
+
+A near-vertical wall makes lateral interaction relevant. Torsional excitation rotates a cantilever about its long axis and moves its tip laterally. Prior work used flexural resonance to image upper surfaces and torsional resonance to sense sidewalls \cite{Liu2018}. In this setup, the X-axis is the lateral approach and correction direction, the Y-axis runs approximately along the trench, and descent takes place along the Z-axis. The controller varies the X-position to maintain the torsional amplitude near its setpoint.
+
+The system consists of a DriveAFM and CX controller, a signal-access box, and an NI cRIO-9074 running LabVIEW Real-Time (RT) and LabVIEW FPGA. The DriveAFM provides excitation, optical detection, and native tapping-mode control. The cRIO acquires control and position signals and selects either native scanner commands or external commands. RT coordinates the measurement sequence and supplies settings to the FPGA. The FPGA calculates the lateral correction and routes the selected output. The input labeled \emph{Friction Raw} is used as a voltage proxy for torsional amplitude; it is not interpreted as a calibrated friction force. The Nanosurf analyzer amplitude and the external controller signal are separate readbacks and are not compared as equal voltages without a transfer calibration.
+
+The workflow begins in tapping mode. Trench detection uses a change in Z-controller error across an X-position lookback and a recent-sample confirmation condition. At handoff, the native scanner commands are captured and used to initialize the external path. Subsequent steps provide clearance for moving into the trench, establishing torsional operation, and approaching the wall laterally. With the amplitude lock enabled, the external sequence ramps the Z-position command while the FPGA adjusts the X-position. This sequence separates the handoff, wall approach, and scanning stages. An initialized output reduces the potential for a command jump but does not independently establish displacement-free transfer.
+
+Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting before lateral entry provides clearance over the trench lip. The probe is then lowered at a position inside the opening, and a separate move along the X-axis establishes interaction with the selected wall. Maintaining lateral feedback during descent along the Z-axis would allow the X-position to be recorded as a function of depth.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{(a) Tap to the edge and stop}\\[4pt]
+\includegraphics[width=\linewidth,height=1.99in,keepaspectratio]{probe_motion_edge.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{(b) Lift and return to the edge}\\[4pt]
+\includegraphics[width=\linewidth,height=1.99in,keepaspectratio]{probe_motion_lift.png}
+\end{minipage}
+
+\vspace{10pt}
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{(c) Enter in torsional mode}\\[4pt]
+\includegraphics[width=\linewidth,height=1.99in,keepaspectratio]{probe_motion_entry.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\textbf{(d) Engage the wall and descend}\\[4pt]
+\includegraphics[width=\linewidth,height=1.99in,keepaspectratio]{probe_motion_lock.png}
+\end{minipage}
+\caption[Probe-motion sequence for torsional sidewall imaging]{Conceptual probe-motion sequence: (a) tap toward the trench, detect the edge, and stop; (b) lift and return to the saved lateral coordinate with clearance; (c) switch to torsional excitation, move inside the opening, and lower the probe; (d) approach the wall along the X-axis (step 6), then descend along the Z-axis with lateral feedback active (step 7). The gold-colored head depicts a platinum modification. The motion path is illustrative; the feedback results in Fig.~\ref{fig:descent} used an unmodified AR5T-NCHR.}
+\label{fig:probe_motion}
+\end{figure}
+
+Figure~\ref{fig:sidewall_control} shows the excitation, readback, and scanner command paths used for the control handoff and lateral tracking.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{sidewall_control_schematic.png}
+\caption[Control architecture for torsional sidewall tracking]{Sidewall control architecture. The embedded controller selects between native Nanosurf scanner commands and commands from the external control sequence. The signal access box routes the selected outputs to the scanner, and position and torsional-amplitude signals return to the controller for monitoring and feedback.}
+\label{fig:sidewall_control}
+\end{figure}
+\newpage
+
+\section{Torsional response and fixed-height regulation}
+
+A single torsional mode can be approximated by a driven, damped rotational oscillator. For a small twist $\theta$ about the cantilever long axis, effective rotational inertia $I_\theta$, torsional damping $c_\theta$, and torsional stiffness $k_\theta$, the free response to drive torque $\tau_d\cos(\omega t)$ obeys
+\begin{align}
+    I_\theta\ddot{\theta}+c_\theta\dot{\theta}+k_\theta\theta
+      &=\tau_d\cos(\omega t),\\
+    \Theta(\omega)
+      &=\frac{\tau_d}{\sqrt{(k_\theta-I_\theta\omega^2)^2+(c_\theta\omega)^2}},
+    \qquad \omega_0=\sqrt{k_\theta/I_\theta}.
+    \label{eq:torsion_response}
+\end{align}
+Here $\Theta$ is the steady angular amplitude and $\omega_0$ is the undamped natural angular frequency. The lateral oscillation of the apex is approximately $\ell\Theta$ for an effective lever arm $\ell$ from the torsional axis. Near a wall, changes in effective stiffness or damping can change the amplitude at a fixed drive frequency. This provides the basis for torsional-amplitude sensing \cite{Liu2018}; it does not establish a universal relation between detector voltage and wall separation.
+
+An unmodified AR5T-NCHR was used for the fixed-height and scan-down control tests. The earlier free-probe sweep has a torsional-response peak near 2.4445 MHz (Fig.~\ref{fig:sweep}). This identifies a mode for that configuration, not the drive frequency of every control run. The amplitude is retained in detector units because torsional displacement sensitivity was not established.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{torsional_sweep.png}
+\caption[Torsional frequency sweep]{Earlier AR5T-NCHR frequency sweep showing a torsional-response peak at 2.4445 MHz. The amplitude axis has no verified displacement calibration.}
+\label{fig:sweep}
+\end{figure}
+
+For a measured amplitude proxy $A$, free baseline $A_0$ in the same channel, and setpoint fraction $\alpha$, the controller uses
+\begin{equation}
+     e_A=A_{\mathrm{sp}}-A,\qquad A_{\mathrm{sp}}=\alpha A_0.
+\end{equation}
+A schematic discrete proportional--integral (PI) law explains how the FPGA correction acts about the X-axis command $u_{\mathrm{entry}}$ captured at wall-lock entry:
+\begin{align}
+    \Delta u[k] &= K_P e_A[k] + K_I T_s\sum_{j=0}^{k} e_A[j],\\
+    u_X[k] &= \operatorname{clip}\!\bigl(u_{\mathrm{entry}}+\Delta u[k],
+                                         u_{\min},u_{\max}\bigr).
+    \label{eq:lateral_pi}
+\end{align}
+The proportional term responds to the current error, and the integral term accumulates sustained error over the update interval $T_s$. The gains include the polarity required to drive the measured amplitude toward its setpoint. The command is bounded by the permitted X-position range. This equation is a control model; the native LabVIEW gain entries are not assigned to the physical coefficients without confirming the FPGA timing and implementation convention. The absolute baseline deviation $|A-A_0|$ is a separate interaction indicator: at an 80\% setpoint it remains $0.2A_0$ even when the signed error is zero.
+
+In the initial fixed-height trial, the analyzer export contained 601 samples at 10 Hz. The 400 samples before $t=-20$ s averaged $78.05\mv$, giving a derived 80\% target of $62.44\mv$. The final 100 samples averaged $62.56\mv$ with a sample standard deviation of $1.69\mv$, or 80.15\% of the baseline. Figure~\ref{fig:fixed} retains the transition dip and original time coordinate. This is a description of one record, rather than a measurement of between-run repeatability or FPGA response time.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{fixed_z_amplitude.pdf}
+\caption[Fixed-height amplitude regulation]{Fixed-height trial with an unmodified AR5T-NCHR. The dashed line is 80\% of the pre-transition analyzer mean, and the shaded interval contains the final 100 samples.}
+\label{fig:fixed}
+\end{figure}
+
+\section{Gain selection and regulation during descent}
+
+The November 18 research update documents an issue in the gain-input path that prevented the intended lateral correction; rebuilding the controller resolved the observed issue \cite{ChenUpdate}. Table~\ref{tab:gains} summarizes the subsequent tuning observations. The gains are entries in the implemented LabVIEW cluster, not continuous-time coefficients. The controller update interval and gain convention are required to transfer these values to a different implementation. The approximately 5 s recovery is a tuning observation, not a formal settling-time estimate.
+
+\begin{table}[!htbp]
+\small\centering
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Proportional & Integral & Reported observation\\
+\midrule
+0.53 & Off & Proportional-only response returned to the amplitude target.\\
+0.20 & 0.0001 & Amplitude rose from near zero to the approximately $0.23\vv$ target in about 5 s.\\
+0.20 & 0.10 & Similar visible oscillation to the smaller integral setting; value shown on the gain-panel snapshot.\\
+\bottomrule
+\end{tabularx}
+\caption[November 18 gain trials]{Empirical gain trials reported on November 18. The displayed tuning cluster had zero derivative and filter entries. The slide does not identify the exact gain settings used in each scan-down panel.}
+\label{tab:gains}
+\end{table}
+
+The left and middle panels of the update show two separate scan-down runs with an unmodified AR5T-NCHR (Fig.~\ref{fig:descent}). Run A shows a larger amplitude transient and a corresponding correction toward the target. Run B gives the clearest sustained segment: the Z-position readback shows the descent, the X-position readback shifts laterally, and the signed PID error remains near zero for part of the record. The X-axis output command also changes through the descent. This supports regulation of amplitude during measured Z-axis motion; the analog position readbacks and output command are distinct channels. The chart histories do not supply synchronized raw time series from which to reconstruct geometry.
+
+\begin{figure}[!tb]
+\centering
+\begin{minipage}[b]{0.485\linewidth}\centering
+\panel{a} Run A\\[3pt]\includegraphics[width=\linewidth]{descent_a.png}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.485\linewidth}\centering
+\panel{b} Run B\\[3pt]\includegraphics[width=\linewidth]{descent_b.png}
+\end{minipage}
+\caption[Separate runs during vertical descent]{Selected charts from two scan-down runs with the unmodified AR5T-NCHR, corresponding to the left and middle panels of the November 18 update. Original chart axes and labels are retained, with different sample window origins.}
+\label{fig:descent}
+\end{figure}
+
+The right panel of the update, recorded at the point labeled as the bottom, showed repeated excursions in amplitude, signed error, and deflection. These excursions identify a changed interaction condition, but do not establish an independently located floor and are excluded from interpretation of stable scan-down. The setpoint voltage and gain settings above are specific to the tuning observations; the 80\% value from the fixed-height analyzer record is not assigned to the November descent records by assumption.
+
+\section{From lateral tracking to sidewall geometry}
+
+A nearly linear X-position trajectory during descent along the Z-axis is consistent with an approximately planar sloped wall. Scanner cross coupling, drift, or a changing probe contact point could also produce a trend. The supplied SEM views (Fig.~\ref{fig:semwall}) show stretches of wall outline that are locally straight or slanted in projection but no unambiguous vertical feature for registration with an AFM line. The images do not provide a calibrated reference slope or rule out smaller wall features.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[b]{0.485\linewidth}\centering
+\panel{a}\\[3pt]\includegraphics[width=\linewidth]{wall_sem_detail.png}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.485\linewidth}\centering
+\panel{b}\\[3pt]\includegraphics[width=\linewidth]{wall_sem_overview.png}
+\end{minipage}
+\caption[Qualitative SEM views of the trench wall]{SEM views of a trench-wall region: (a) 500 nm scale bar; (b) 2 $\mu$m scale bar. No tilt correction, same-location registration, or quantitative comparison with the AFM trace has been applied.}
+\label{fig:semwall}
+\end{figure}
+
+A wall-line analysis requires synchronized, calibrated lateral (X-axis) and vertical (Z-axis) positions. For a locally planar wall, a fit $x(z)=x_0+b(z-z_0)$ gives an apparent tilt from vertical of $\arctan(|b|)$, provided both axes are expressed in the same length units. Only intervals with valid lock and no actuator saturation should be used. Repeated passes at a fixed Y-axis coordinate test repeatability, and a Z-axis ramp away from the wall helps identify apparent lateral motion due to scanner coupling. Sidewall geometry can be inferred only when the registered trajectory represents the wall rather than a varying probe contact point or instrument artifact \cite{Dixson2018}. Repeating validated vertical lines at successive Y-axis positions would provide samples for an areal map $x(y,z)$. No calibrated line or map is extracted from the available screenshots.
+
+\section{FIB fabrication of platinum-modified probes}
+
+Two probe fabrication trials explored laterally extended tips for wall interaction. On the Multi75GD-G, platinum was deposited near the apex and shaped by focused ion beam (FIB) milling to form a distinct head on a narrow neck (Fig.~\ref{fig:pt}(a)). The second trial deposited Pt on a separate AR5T-NCHR in a dual-beam FIB/SEM instrument, forming the lateral extension in Fig.~\ref{fig:pt}(b). Both images document fabrication; the full three-dimensional contact geometry remains unmeasured.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering \textbf{(a) Multi75GD-G}\\[4pt]
+\includegraphics[width=\linewidth,height=1.75in,keepaspectratio]{pt_multi75gd_side.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering \textbf{(b) AR5T-NCHR}\\[4pt]
+\includegraphics[width=\linewidth,height=1.75in,keepaspectratio]{pt_ar5t_full_frame_clean.png}
+\end{minipage}
+\caption[FIB platinum deposition on two probe types]{Modified probes for lateral interaction: (a) side-view SEM of the Pt head deposited and milled on a Multi75GD-G (5 $\mu$m scale bar); (b) Pt deposition on an AR5T-NCHR, from a cropped Nov.~17 instrument-screen photograph (original 1 $\mu$m scale bar; background cursor removed). The scan-down records in Fig.~\ref{fig:descent} used a separate, unmodified AR5T-NCHR.}
+\label{fig:pt}
+\end{figure}
+
+A lateral extension is intended to define a wall-facing interaction region, but a larger head also consumes more trench clearance. Added Pt can alter the torsional resonance through the effective rotational inertia in Eq.~\eqref{eq:torsion_response}. Each modified probe therefore needs geometry characterization and a new frequency sweep before direct comparison with the unmodified probe. Neither Pt-modified probe has been verified for torsional regulation during descent.
+
+\chapter{Subsurface Inspection with Scanning Microwave Microscopy}
+\label{ch:smm}
+\section{Microwave contrast for subsurface inspection}
+
+Subsurface defect detection is the intended application of this SMM system. The probe couples a microwave excitation to the specimen and samples the local electrical response. A homodyne receiver compares the reflected signal to a reference derived from the same carrier, yielding in-phase and quadrature signals. Both channels depend on complex admittance and the microwave transfer function, so assigning them to dissipative or reactive contrast requires phase calibration \cite{Shan2024}. Tests with a known buried feature are needed to distinguish subsurface contrast from changes due to surface height or tip interaction.
+
+In a simple lumped approximation, the near-field tip--sample interaction contributes an admittance $Y_{\mathrm{ts}}=G_{\mathrm{ts}}+\mathrm{i}\omega C_{\mathrm{ts}}$, where $G_{\mathrm{ts}}$ describes electrical loss and $C_{\mathrm{ts}}$ the effective local capacitance at angular frequency $\omega$. The probe, fixture, and matching network transform changes in this admittance into changes of input impedance $Z_{\mathrm{in}}$ at the microwave reference plane.
+
+At a selected reference plane, the reflection coefficient is
+\begin{equation}
+    S_{11}=\frac{Z_{\mathrm{in}}-Z_0}{Z_{\mathrm{in}}+Z_0},
+    \qquad
+    S_{11,\mathrm{dB}}=20\log_{10}|S_{11}|,
+\end{equation}
+where $Z_0$ is the line's characteristic impedance. For a small perturbation about the operating point, the first-order change is
+\begin{equation}
+    \Delta S_{11}\simeq
+    \frac{2Z_0}{(Z_{\mathrm{in}}+Z_0)^2}\,\Delta Z_{\mathrm{in}} .
+    \label{eq:reflection_sensitivity}
+\end{equation}
+The matching network sets the baseline and the conversion from $\Delta Y_{\mathrm{ts}}$ to $\Delta Z_{\mathrm{in}}$. The complex baseband response is approximately a scaled and phase-rotated version of the small reflected-signal change at fixed receiver settings. Modulation of the tip--sample interaction places this variation at a known frequency for lock-in detection \cite{Shan2024}. A reflection minimum helps identify a matching condition, but does not by itself establish imaging sensitivity or the depth of a detectable defect.
+
+\section{SMM electronics and assembly}
+
+The experimental target is to reproduce the cancellation-free microwave impedance microscopy architecture reported by Shan et al.\ in \emph{Nature Communications} \cite{Shan2024}. The paper demonstrated a self-referenced homodyne receiver with monolithic silicon cantilevers, an impedance-matched probe path, and an active mixer and instrumentation-amplifier board. The shared microwave source supplies the probe excitation and mixer reference, allowing rejection of common phase noise without a separate carrier-cancellation branch. The present build follows this receiver design; the published sensitivity and resolution have not yet been reproduced on this setup.
+
+The planned signal chain includes the excitation and reference paths, the wire-bonded probe and matching fixture, the reflected-signal path, and an active I/Q mixer board with baseband readout. The LibreVNA and LibreCAL support measurements of the matching network; the lock-in instrument is intended for low-frequency demodulation of the receiver outputs during imaging. The reference plane and operating conditions will be documented with the as-built fixture.
+
+Components have been acquired and the printed circuit board fabricated, populated, and soldered. Wire bonding and impedance matching are in progress. These steps are related because the installed probe and interconnect change the impedance seen by the matching network. The final reflection sweep should therefore use the bonded probe and the same fixture configuration intended for operation. No verified matched $S_{11}$, microwave image, or subsurface detection result is available.
+
+\begin{table}[!htbp]
+\small\centering
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}p{0.19\linewidth}X@{}}
+\toprule
+Stage & Status & Next verification or record\\
+\midrule
+Components and PCB soldering & Completed & Board revision, assembled photo, continuity and power-rail checks.\\
+Probe wire bonding & In progress & Bond locations and electrical continuity of the fixture.\\
+Impedance matching & In progress & Calibrated complex $S_{11}$ before and after tuning at a stated reference plane.\\
+Reference-sample imaging & Pending & Receiver baseline and electrical contrast measured alongside topography.\\
+\bottomrule
+\end{tabularx}
+\caption[SMM build status]{Current SMM build status and the records needed for commissioning.}
+\label{tab:smm}
+\end{table}
+
+\section{Commissioning and validation}
+
+The next step is to confirm board and fixture connectivity, then document the configuration used during the VNA calibration. Record an untuned and tuned reflection sweep for the bonded fixture, the chosen operating frequency, and the measurement reference plane. A suitable initial replication benchmark is electrical contrast on a known reference, such as the aluminum-on-silicon-dioxide test pattern used by Shan et al.\ \cite{Shan2024}. Record the microwave and height channels together to test for topographic coupling. A separate sample with known buried features is needed before making a subsurface defect-detection claim.
+
+\chapter{Conclusions and Next Steps}
+
+Tapping-mode AFM with the AR5T-NCHR resolved a floor plateau at an apparent depth of \(1.63\,\mu\mathrm{m}\). A narrower cut in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above the plateau, and a second, narrower scan had a median reached depth of \(1.06\,\mu\mathrm{m}\) without a resolved plateau. These results show how the measured depth varies with apparent opening under the chosen scan conditions. Independent dimensions are needed to establish a physical aspect ratio or a minimum opening for full access.
+
+The torsional-feedback experiments progressed from fixed-height regulation to feedback during measured descent along the Z-axis with an unmodified AR5T-NCHR. The near-zero signed error and lateral correction over part of the descent demonstrate regulation of the chosen amplitude signal. A calibrated synchronized $x(z)$ trace and repeatability checks are needed to establish a wall profile. Separately, fabrication trials produced Pt-modified tip geometries on Multi75GD-G and AR5T-NCHR probes; successful scan-down feedback with these modified probes remains to be demonstrated.
+
+The SMM system for subsurface inspection reached board fabrication and component soldering. The next steps are to complete the probe bond, obtain a reproducible impedance match, and verify electrical contrast on a reference specimen before testing for buried defects.
+
+To validate sidewall geometry, the next experiment is a calibrated wall line with synchronized position and feedback records. Repeated lines at the same Y-axis position can establish repeatability before scanning at successive Y-axis positions to build a wall map. A registered independent reference would then allow an assessment of dimensional accuracy.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{9}
+\singlespacing
+\bibitem{Dixson2018}
+R. G. Dixson, N. G. Orji, I. Misumi, and G. Dai, \emph{Spatial dimensions in atomic force microscopy: Instruments, effects, and measurements}, Ultramicroscopy, vol.~194, pp.~199--214, 2018. \url{https://doi.org/10.1016/j.ultramic.2018.08.011}
+\bibitem{Villarrubia1997}
+J. S. Villarrubia, \emph{Algorithms for scanned probe microscope image simulation, surface reconstruction, and tip estimation}, Journal of Research of the National Institute of Standards and Technology, vol.~102, no.~4, pp.~425--454, 1997. \url{https://doi.org/10.6028/jres.102.030}
+\bibitem{Shan2024}
+J.-Y. Shan, N. Morrison, S.-D. Chen, F. Wang, and E. Y. Ma, \emph{Johnson-noise-limited cancellation-free microwave impedance microscopy with monolithic silicon cantilever probes}, Nature Communications, vol.~15, art.~5043, 2024. \url{https://doi.org/10.1038/s41467-024-49405-8}
+\bibitem{NanosurfAFM}
+Nanosurf, \emph{How does AFM work?}, technical overview. \url{https://www.nanosurf.com/en/support/how-does-afm-work}
+\bibitem{NanosurfScript}
+Nanosurf, \emph{Script Programmers Manual}, 2022, Sec.~7.12.1.5--7.12.1.6, monitor-output tables. \url{https://www.nanosurf.com/hubfs/downloads/Script%20Programmers%20Manual.pdf}
+\bibitem{Liu2018}
+L. Liu, J. Xu, R. Zhang, S. Wu, X. Hu, and X. Hu, \emph{Three-dimensional atomic force microscopy for sidewall imaging using torsional resonance mode}, Scanning, vol.~2018, art.~7606037, 2018. \url{https://doi.org/10.1155/2018/7606037}
+\bibitem{ChenUpdate}
+E. Chen, \emph{111826 Research Update}, The University of Texas at Austin, laboratory presentation, Nov.~18, 2026, pp.~2--4.
+\end{thebibliography}
+\end{document}
