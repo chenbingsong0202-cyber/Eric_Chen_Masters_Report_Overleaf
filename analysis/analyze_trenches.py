@@ -62,7 +62,7 @@ def reduce_line(z):
     return h, float(xr - xl), float(-np.median(h[start:end + 1])), start, end
 
 
-def make_figure(maps, out):
+def make_figure(maps, out, review_cut_b_legend=False):
     by_row = {key: [reduce_line(row) for row in a] for key, a in maps.items()}
     paired = list(zip(by_row[1, "Forward"], by_row[1, "Reverse"]))
     ref = np.median([f[2] for f, b in paired
@@ -129,11 +129,14 @@ def make_figure(maps, out):
         ax.set_xticks([6, 9, 12, 15, 18])
         ax.set_yticks([0, -.5, -1., -1.5])
         ax.set_ylabel("Relative height (µm)", labelpad=2)
-        if aa:
-            ax.legend(loc="lower left", bbox_to_anchor=(.012,.312), borderpad=.0, frameon=False,
-                      handlelength=2.5, labelspacing=.30, fontsize=7.1, ncol=1, columnspacing=.9,
-                      handletextpad=.42)
-        else:
+        legend = ax.legend(loc="lower left", bbox_to_anchor=(.012,.312 if aa else .41),
+                           borderpad=.0, frameon=False, handlelength=2.5, labelspacing=.30,
+                           fontsize=7.1, ncol=1, columnspacing=.9, handletextpad=.42)
+        if not aa:
+            if review_cut_b_legend:
+                for label in legend.get_texts():
+                    label.set_text(label.get_text().upper())
+                    label.set_color("red")
             ax.set_xlabel("X (µm)", labelpad=2)
     fig.savefig(out / "figures" / "trench_access_nhf.pdf", dpi=300)
     plt.close(fig)
@@ -161,8 +164,10 @@ def write_csv(by_row, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("nhf_dir", type=Path)
+    parser.add_argument("--review-cut-b-legend", action="store_true",
+                        help="Mark the new Cut B legend in red uppercase for review")
     args = parser.parse_args()
     out = Path(__file__).resolve().parents[1]
-    rows, ref = make_figure(read_maps(args.nhf_dir), out)
+    rows, ref = make_figure(read_maps(args.nhf_dir), out, args.review_cut_b_legend)
     write_csv(rows, out)
     print(f"Scan 1 plateau reference: {ref:.4f} µm")

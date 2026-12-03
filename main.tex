@@ -1,6 +1,6 @@
 \documentclass[12pt,letterpaper,oneside]{report}
 \usepackage[margin=1in,includefoot,footskip=0.42in]{geometry}
-\usepackage{graphicx,amsmath,booktabs,tabularx,setspace}
+\usepackage{graphicx,amsmath,booktabs,tabularx,setspace,xcolor}
 \usepackage[font={small,singlespacing},labelfont=bf,position=bottom]{caption}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
@@ -43,6 +43,7 @@
 \newcommand{\reportdate}{December 2026}
 \newcommand{\mv}{\,\mathrm{mV}}
 \newcommand{\vv}{\,\mathrm{V}}
+\DeclareRobustCommand{\review}[1]{\textcolor{red}{\MakeUppercase{#1}}}
 \newcommand{\panel}[1]{\textbf{(#1)}}
 % A shared layout grid aligns the original panels without cropping or redrawing.
 \newcommand{\motionpanel}[6]{%
@@ -153,16 +154,22 @@ Each objective requires different evidence. A tapping map shows the apparent hei
 \label{ch:trench}
 \section{Measurement principle and channels}
 
+\noindent
+\begin{minipage}[t]{0.56\linewidth}
+\vspace{0pt}
 In tapping mode, the photothermally excited cantilever oscillates near a flexural resonance, and the native Z-axis loop adjusts the height to maintain the detected amplitude near a setpoint. During a raster along the X- and Y-axes, the resulting vertical motion supplies height information for topography \cite{NanosurfAFM}.
 
+\smallskip
 Tapping measurements used the AR5T-NCHR silicon probe shown in Fig.~\ref{fig:ar5t}. The manufacturer specifies a high-aspect-ratio section longer than \(2\,\mu\mathrm{m}\), a typical half-cone angle below \(5^\circ\) at that depth, and a \(13^\circ\) tilt to compensate for the cantilever mount. \cite{NanosensorsAR5T}
-
-\begin{figure}[!htbp]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.383\linewidth}
+\vspace{0pt}
 \centering
-\includegraphics[width=0.63\linewidth,height=3.45in,keepaspectratio]{ar5t_unmodified_sem.png}
-\caption[Unmodified AR5T-NCHR probe]{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}
+\captionsetup{hypcap=false,justification=raggedright}
+\includegraphics[width=\linewidth,height=2.76in,keepaspectratio]{ar5t_unmodified_sem.png}
+\captionof{figure}[Unmodified AR5T-NCHR probe]{\review{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}}
 \label{fig:ar5t}
-\end{figure}
+\end{minipage}\par\medskip
 
 The topography channel is a height estimate indexed by raster coordinates. The \emph{Z-Controller Out} channel is the output of the native Z-axis feedback loop. A command expressed in units of length does not give independent position readback. This distinction matters during external scanner control, when the cRIO supplies its own commands. Raw tapping-mode topography is the starting point for the trench-depth analysis; position readback with calibration is used to verify externally commanded Z-axis motion \cite{NanosurfAFM,NanosurfScript}. No specific internal topography-channel implementation is assumed across instrument and software configurations.
 
@@ -252,9 +259,18 @@ The reduced depth and loss of the plateau in the narrower sections are consisten
 
 A near-vertical wall makes lateral interaction relevant. Torsional excitation rotates a cantilever about its long axis and moves its tip laterally. Prior work used flexural resonance to image upper surfaces and torsional resonance to sense sidewalls \cite{Liu2018}. In this setup, the X-axis is the lateral approach and correction direction, the Y-axis runs approximately along the trench, and descent takes place along the Z-axis. The controller varies the X-position to maintain the torsional amplitude near its setpoint.
 
-The system consists of a DriveAFM and CX controller, a signal-access box, and an NI cRIO-9074 running LabVIEW Real-Time (RT) and LabVIEW FPGA. The DriveAFM provides excitation, optical detection, and native tapping-mode control. The cRIO acquires control and position signals and selects either native scanner commands or external commands. RT coordinates the measurement sequence and supplies settings to the FPGA. The FPGA calculates the lateral correction and routes the selected output. The input labeled \emph{Friction Raw} is used as a voltage proxy for torsional amplitude; it is not interpreted as a calibrated friction force. The Nanosurf analyzer amplitude and the external controller signal are separate readbacks and are not compared as equal voltages without a transfer calibration.
+The system consists of a DriveAFM and CX controller, a signal-access box, and an NI cRIO-9074 running LabVIEW Real-Time (RT) and LabVIEW FPGA. \review{Figure~\ref{fig:sidewall_control} shows the excitation, readback, and scanner command paths used for the control handoff and lateral tracking.} The DriveAFM provides excitation, optical detection, and native tapping-mode control. The cRIO acquires control and position signals and selects either native scanner commands or external commands. RT coordinates the measurement sequence and supplies settings to the FPGA. The FPGA calculates the lateral correction and routes the selected output. The Nanosurf analyzer amplitude and the external controller signal are separate readbacks and are not compared as equal voltages without a transfer calibration.
 
-The workflow begins in tapping mode. Trench detection uses a change in Z-controller error across an X-position lookback and a recent-sample confirmation condition. At handoff, the native scanner commands are captured and used to initialize the external path. Subsequent steps provide clearance for moving into the trench, establishing torsional operation, and approaching the wall laterally. With the amplitude lock enabled, the external sequence ramps the Z-position command while the FPGA adjusts the X-position. This sequence separates the handoff, wall approach, and scanning stages. An initialized output reduces the potential for a command jump but does not independently establish displacement-free transfer.
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\captionsetup{hypcap=false}
+\includegraphics[width=\linewidth]{sidewall_control_schematic.png}
+\captionof{figure}[Control architecture for torsional sidewall tracking]{\review{Sidewall control architecture. The embedded controller selects between native Nanosurf scanner commands and commands from the external control sequence. The signal access box routes the selected outputs to the scanner, and position and torsional-amplitude signals return to the controller for monitoring and feedback.}}
+\label{fig:sidewall_control}
+\end{minipage}\par\medskip
+
+The workflow begins in tapping mode. Trench detection uses a change in Z-controller error across an X-position lookback and a recent-sample confirmation condition. At handoff, the native scanner commands are captured and used to initialize the external path. Subsequent steps provide clearance for moving into the trench, establishing torsional operation, and approaching the wall laterally. \review{To switch modes, a Python script connected to the DriveAFM through the Nanosurf Studio API, swept the drive frequency to find the torsional resonance, and configured the excitation and lateral lock-in readout for torsional operation.} With the amplitude lock enabled, the external sequence ramps the Z-position command while the FPGA adjusts the X-position. This sequence separates the handoff, wall approach, and scanning stages. An initialized output reduces the potential for a command jump but does not independently establish displacement-free transfer.
 
 Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting before lateral entry provides clearance over the trench lip. The probe is then lowered at a position inside the opening, and a separate move along the X-axis establishes interaction with the selected wall. Maintaining lateral feedback during descent along the Z-axis would allow the X-position to be recorded as a function of depth.
 
@@ -286,14 +302,6 @@ Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting befor
 \label{fig:probe_motion}
 \end{figure}
 
-Figure~\ref{fig:sidewall_control} shows the excitation, readback, and scanner command paths used for the control handoff and lateral tracking.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\linewidth]{sidewall_control_schematic.png}
-\caption[Control architecture for torsional sidewall tracking]{Sidewall control architecture. The embedded controller selects between native Nanosurf scanner commands and commands from the external control sequence. The signal access box routes the selected outputs to the scanner, and position and torsional-amplitude signals return to the controller for monitoring and feedback.}
-\label{fig:sidewall_control}
-\end{figure}
 \newpage
 
 \section{Torsional response and fixed-height regulation}
@@ -309,7 +317,7 @@ A single torsional mode can be approximated by a driven, damped rotational oscil
 \end{align}
 Here $\Theta$ is the steady angular amplitude and $\omega_0$ is the undamped natural angular frequency. The lateral oscillation of the apex is approximately $\ell\Theta$ for an effective lever arm $\ell$ from the torsional axis. Near a wall, changes in effective stiffness or damping can change the amplitude at a fixed drive frequency. This provides the basis for torsional-amplitude sensing \cite{Liu2018}; it does not establish a universal relation between detector voltage and wall separation.
 
-An unmodified AR5T-NCHR was used for the fixed-height and scan-down control tests. A free-probe sweep identified a torsional-response peak at \(2.4445\,\mathrm{MHz}\) for that configuration. The amplitude is retained in detector units because torsional displacement sensitivity was not established.
+An unmodified AR5T-NCHR was used for the fixed-height and scan-down control tests. A free-probe sweep identified a torsional-response peak at \(2.4445\,\mathrm{MHz}\) for that configuration.
 
 For a measured amplitude proxy $A$, free baseline $A_0$ in the same channel, and setpoint fraction $\alpha$, the controller uses
 \begin{equation}
@@ -324,7 +332,7 @@ A schematic discrete proportional--integral (PI) law explains how the FPGA corre
 \end{align}
 The proportional term responds to the current error, and the integral term accumulates sustained error over the update interval $T_s$. The gains include the polarity required to drive the measured amplitude toward its setpoint. The command is bounded by the permitted X-position range. This equation is a control model; the native LabVIEW gain entries are not assigned to the physical coefficients without confirming the FPGA timing and implementation convention. The absolute baseline deviation $|A-A_0|$ is a separate interaction indicator: at an 80\% setpoint it remains $0.2A_0$ even when the signed error is zero.
 
-In the initial fixed-height trial, the analyzer export contained 601 samples at 10 Hz. The 400 samples before $t=-20$ s averaged $78.05\mv$, giving a derived 80\% target of $62.44\mv$. The final 100 samples averaged $62.56\mv$ with a sample standard deviation of $1.69\mv$, or 80.15\% of the baseline. Figure~\ref{fig:fixed} retains the transition dip and original time coordinate. This is a description of one record, rather than a measurement of between-run repeatability or FPGA response time.
+In the initial fixed-height trial, the analyzer export contained 601 samples at 10 Hz. The 400 samples before $t=-20$ s averaged $78.05\mv$, giving a derived 80\% target of $62.44\mv$. The final 100 samples averaged $62.56\mv$ with a sample standard deviation of $1.69\mv$, or 80.15\% of the baseline. Figure~\ref{fig:fixed} retains the transition dip and original time coordinate. \review{In additional trials with different free amplitudes, the controller consistently brought the torsional amplitude to the corresponding setpoint and held it near that target over the range tested.}
 
 \begin{figure}[!htbp]
 \centering
