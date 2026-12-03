@@ -1,8 +1,10 @@
 \documentclass[12pt,letterpaper,oneside]{report}
 \usepackage[margin=1in,includefoot,footskip=0.42in]{geometry}
 \usepackage{graphicx,amsmath,booktabs,tabularx,setspace}
+\usepackage{xcolor}
 \usepackage[font={small,singlespacing},labelfont=bf,position=bottom]{caption}
 \usepackage[hidelinks]{hyperref}
+\DeclareRobustCommand{\review}[1]{\textcolor{red}{\MakeUppercase{#1}}}
 \graphicspath{{figures/}}
 \setcounter{tocdepth}{2}
 \raggedbottom
@@ -454,13 +456,13 @@ The next step is to confirm board and fixture connectivity, then document the co
 
 \chapter{Conclusions and Next Steps}
 
-Tapping-mode AFM with the AR5T-NCHR resolved a floor plateau at an apparent depth of \(1.63\,\mu\mathrm{m}\). A narrower cut in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above the plateau, and a second, narrower scan had a median reached depth of \(1.06\,\mu\mathrm{m}\) without a resolved plateau. These results show how the measured depth varies with apparent opening under the chosen scan conditions. Independent dimensions are needed to establish a physical aspect ratio or a minimum opening for full access.
+Tapping-mode AFM with the AR5T-NCHR resolved a floor plateau at an apparent depth of \(1.63\,\mu\mathrm{m}\). A narrower cut in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above the plateau, and a second, narrower scan had a median reached depth of \(1.06\,\mu\mathrm{m}\) without a resolved plateau. These results show how the measured depth varies with apparent opening under the chosen scan conditions.
 
-With an unmodified AR5T-NCHR, the controller regulated torsional amplitude at fixed height and kept the error near zero while adjusting the lateral command during descent. A calibrated synchronized $x(z)$ trace and repeatability checks are needed to establish a wall profile. Separately, fabrication trials produced Pt-modified tip geometries on Multi75GD-G and AR5T-NCHR probes; successful scan-down feedback with these modified probes remains to be demonstrated.
+\review{A multimodal AFM system was built by combining the Nanosurf DriveAFM with LabVIEW RT and FPGA control to scan the top surface in tapping mode, detect and stop at a trench edge, and scan down the sidewall in torsional mode.} With an unmodified AR5T-NCHR, the controller regulated torsional amplitude at fixed height and kept the error near zero while adjusting the lateral command during descent. A calibrated synchronized $x(z)$ trace and repeatability checks are needed. \review{Adding Y-axis scanning along the trench would allow multiple vertical profiles to be combined into a sidewall map.} Separately, fabrication trials produced Pt-modified tip geometries on Multi75GD-G and AR5T-NCHR probes; successful scan-down feedback with these modified probes remains to be demonstrated.
 
 The SMM system for subsurface inspection reached board fabrication and component soldering. The next steps are to complete the probe bond, obtain a reproducible impedance match, and verify electrical contrast on a reference specimen before testing for buried defects.
 
-To validate sidewall geometry, the next experiment is a calibrated wall line with synchronized position and feedback records. Repeated lines at the same Y-axis position can establish repeatability before scanning at successive Y-axis positions to build a wall map. A registered independent reference would then allow an assessment of dimensional accuracy.
+{\emergencystretch=2em \review{The next experiment should record synchronized position and feedback data on a calibrated trench sample with known dimensions.} Repeated lines at the same Y-axis position can establish repeatability before scanning at successive Y-axis positions to build a wall map. \review{Comparing the profiles with the reference dimensions at the same locations would quantify dimensional accuracy.}\par}
 
 \clearpage
 \phantomsection
