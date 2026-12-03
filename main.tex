@@ -1,6 +1,6 @@
 \documentclass[12pt,letterpaper,oneside]{report}
 \usepackage[margin=1in,includefoot,footskip=0.42in]{geometry}
-\usepackage{graphicx,amsmath,booktabs,tabularx,setspace,xcolor}
+\usepackage{graphicx,amsmath,booktabs,tabularx,setspace}
 \usepackage[font={small,singlespacing},labelfont=bf,position=bottom]{caption}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
@@ -43,7 +43,6 @@
 \newcommand{\reportdate}{December 2026}
 \newcommand{\mv}{\,\mathrm{mV}}
 \newcommand{\vv}{\,\mathrm{V}}
-\DeclareRobustCommand{\review}[1]{\textcolor{red}{\MakeUppercase{#1}}}
 \newcommand{\panel}[1]{\textbf{(#1)}}
 % A shared layout grid aligns the original panels without cropping or redrawing.
 \newcommand{\motionpanel}[6]{%
@@ -126,7 +125,7 @@ SUPERVISOR: \reportadvisor
 \end{center}
 \vspace{1em}
 \begin{doublespace}
-\indent This report covers three projects in scanning probe metrology for semiconductor structures: deep trench profiling, torsional sidewall tracking, and instrument development for subsurface inspection. Tapping-mode imaging with a high-aspect-ratio AR5T-NCHR tip resolved a trench floor at an apparent depth of \(1.63\,\mu\mathrm{m}\) (apparent depth-to-width ratio: 0.29). A narrower section in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above that reference in both scan directions. For torsional-mode sidewall imaging, a LabVIEW Real-Time application coordinated instrument operation while an FPGA controller adjusted the lateral scanner command to regulate torsional amplitude. A fixed-height trial averaged 80.15\% of its pre-transition amplitude against an 80\% target. \review{Torsional amplitude control was successful during a downward scan with an unmodified AR5T-NCHR, with a median absolute feedback error of \(3.4\mv\).} A calibrated sidewall profile has yet to be established. Separate fabrication trials formed laterally extended platinum features on Multi75GD-G and AR5T-NCHR tips for future testing. For subsurface inspection, a scanning microwave microscopy circuit board was fabricated and soldered. Wire bonding and impedance matching remain in progress; subsurface defect detection has not yet been demonstrated.
+\indent This report covers three projects in scanning probe metrology for semiconductor structures: deep trench profiling, torsional sidewall tracking, and instrument development for subsurface inspection. Tapping-mode imaging with a high-aspect-ratio AR5T-NCHR tip resolved a trench floor at an apparent depth of \(1.63\,\mu\mathrm{m}\) (apparent depth-to-width ratio: 0.29). A narrower section in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above that reference in both scan directions. For torsional-mode sidewall imaging, a LabVIEW Real-Time application coordinated instrument operation while an FPGA controller adjusted the lateral scanner command to regulate torsional amplitude. A fixed-height trial averaged 80.15\% of its pre-transition amplitude against an 80\% target. Torsional amplitude control was successful during a downward scan with an unmodified AR5T-NCHR, with a median absolute feedback error of \(3.4\mv\). A calibrated sidewall profile has yet to be established. Separate fabrication trials formed laterally extended platinum features on Multi75GD-G and AR5T-NCHR tips for future testing. For subsurface inspection, a scanning microwave microscopy circuit board was fabricated and soldered. Wire bonding and impedance matching remain in progress; subsurface defect detection has not yet been demonstrated.
 \end{doublespace}
 \clearpage
 
@@ -167,7 +166,7 @@ Tapping measurements used the AR5T-NCHR silicon probe shown in Fig.~\ref{fig:ar5
 \centering
 \captionsetup{hypcap=false,justification=raggedright}
 \includegraphics[width=\linewidth,height=2.76in,keepaspectratio]{ar5t_unmodified_sem.png}
-\captionof{figure}[Unmodified AR5T-NCHR probe]{\review{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}}
+\captionof{figure}[Unmodified AR5T-NCHR probe]{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}
 \label{fig:ar5t}
 \end{minipage}\par\medskip
 
@@ -259,18 +258,18 @@ The reduced depth and loss of the plateau in the narrower sections are consisten
 
 A near-vertical wall makes lateral interaction relevant. Torsional excitation rotates a cantilever about its long axis and moves its tip laterally. Prior work used flexural resonance to image upper surfaces and torsional resonance to sense sidewalls \cite{Liu2018}. In this setup, the X-axis is the lateral approach and correction direction, the Y-axis runs approximately along the trench, and descent takes place along the Z-axis. The controller varies the X-position to maintain the torsional amplitude near its setpoint.
 
-The system consists of a DriveAFM and CX controller, a signal-access box, and an NI cRIO-9074 running LabVIEW Real-Time (RT) and LabVIEW FPGA. \review{Figure~\ref{fig:sidewall_control} shows the excitation, readback, and scanner command paths used for the control handoff and lateral tracking.} The DriveAFM provides excitation, optical detection, and native tapping-mode control. The cRIO acquires control and position signals and selects either native scanner commands or external commands. RT coordinates the measurement sequence and supplies settings to the FPGA. The FPGA calculates the lateral correction and routes the selected output. The Nanosurf analyzer amplitude and the external controller signal are separate readbacks and are not compared as equal voltages without a transfer calibration.
+The system consists of a DriveAFM and CX controller, a signal-access box, and an NI cRIO-9074 running LabVIEW Real-Time (RT) and LabVIEW FPGA. Figure~\ref{fig:sidewall_control} shows the excitation, readback, and scanner command paths used for the control handoff and lateral tracking. The DriveAFM provides excitation, optical detection, and native tapping-mode control. The cRIO acquires control and position signals and selects either native scanner commands or external commands. RT coordinates the measurement sequence and supplies settings to the FPGA. The FPGA calculates the lateral correction and routes the selected output. The Nanosurf analyzer amplitude and the external controller signal are separate readbacks and are not compared as equal voltages without a transfer calibration.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
 \centering
 \captionsetup{hypcap=false}
 \includegraphics[width=\linewidth]{sidewall_control_schematic.png}
-\captionof{figure}[Control architecture for torsional sidewall tracking]{\review{Sidewall control architecture. The embedded controller selects between native Nanosurf scanner commands and commands from the external control sequence. The signal access box routes the selected outputs to the scanner, and position and torsional-amplitude signals return to the controller for monitoring and feedback.}}
+\captionof{figure}[Control architecture for torsional sidewall tracking]{Sidewall control architecture. The embedded controller selects between native Nanosurf scanner commands and commands from the external control sequence. The signal access box routes the selected outputs to the scanner, and position and torsional-amplitude signals return to the controller for monitoring and feedback.}
 \label{fig:sidewall_control}
 \end{minipage}\par\medskip
 
-The workflow begins in tapping mode. Trench detection uses a change in Z-controller error across an X-position lookback and a recent-sample confirmation condition. At handoff, the native scanner commands are captured and used to initialize the external path. Subsequent steps provide clearance for moving into the trench, establishing torsional operation, and approaching the wall laterally. \review{To switch modes, a Python script connected to the DriveAFM through the Nanosurf Studio API, swept the drive frequency to find the torsional resonance, and configured the excitation and lateral lock-in readout for torsional operation.} With the amplitude lock enabled, the external sequence ramps the Z-position command while the FPGA adjusts the X-position. This sequence separates the handoff, wall approach, and scanning stages. An initialized output reduces the potential for a command jump but does not independently establish displacement-free transfer.
+The workflow begins in tapping mode. Trench detection uses a change in Z-controller error across an X-position lookback and a recent-sample confirmation condition. At handoff, the native scanner commands are captured and used to initialize the external path. Subsequent steps provide clearance for moving into the trench, establishing torsional operation, and approaching the wall laterally. To switch modes, a Python script connected to the DriveAFM through the Nanosurf Studio API, swept the drive frequency to find the torsional resonance, and configured the excitation and lateral lock-in readout for torsional operation. With the amplitude lock enabled, the external sequence ramps the Z-position command while the FPGA adjusts the X-position. This sequence separates the handoff, wall approach, and scanning stages. An initialized output reduces the potential for a command jump but does not independently establish displacement-free transfer.
 
 Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting before lateral entry provides clearance over the trench lip. The probe is then lowered at a position inside the opening, and a separate move along the X-axis establishes interaction with the selected wall. Maintaining lateral feedback during descent along the Z-axis would allow the X-position to be recorded as a function of depth.
 
@@ -332,7 +331,7 @@ A schematic discrete proportional--integral (PI) law explains how the FPGA corre
 \end{align}
 The proportional term responds to the current error, and the integral term accumulates sustained error over the update interval $T_s$. The gains include the polarity required to drive the measured amplitude toward its setpoint. The command is bounded by the permitted X-position range. This equation is a control model; the native LabVIEW gain entries are not assigned to the physical coefficients without confirming the FPGA timing and implementation convention. The absolute baseline deviation $|A-A_0|$ is a separate interaction indicator: at an 80\% setpoint it remains $0.2A_0$ even when the signed error is zero.
 
-In the initial fixed-height trial, the analyzer export contained 601 samples at 10 Hz. The 400 samples before $t=-20$ s averaged $78.05\mv$, giving a derived 80\% target of $62.44\mv$. The final 100 samples averaged $62.56\mv$ with a sample standard deviation of $1.69\mv$, or 80.15\% of the baseline. Figure~\ref{fig:fixed} retains the transition dip and original time coordinate. \review{In additional trials with different free amplitudes, the controller consistently brought the torsional amplitude to the corresponding setpoint and held it near that target over the range tested.}
+In the initial fixed-height trial, the analyzer export contained 601 samples at 10 Hz. The 400 samples before $t=-20$ s averaged $78.05\mv$, giving a derived 80\% target of $62.44\mv$. The final 100 samples averaged $62.56\mv$ with a sample standard deviation of $1.69\mv$, or 80.15\% of the baseline. Figure~\ref{fig:fixed} retains the transition dip and original time coordinate. In additional trials with different free amplitudes, the controller consistently brought the torsional amplitude to the corresponding setpoint and held it near that target over the range tested.
 
 \begin{figure}[!htbp]
 \centering
@@ -343,7 +342,7 @@ In the initial fixed-height trial, the analyzer export contained 601 samples at 
 
 \section{Gain selection and regulation during descent}
 
-\review{After the torsional amplitude stabilizes at its setpoint at fixed height, the lateral PI controller adjusts the X command to maintain that setpoint during descent. Table~\ref{tab:gains} summarizes the gain settings and observed feedback responses.}
+After the torsional amplitude stabilizes at its setpoint at fixed height, the lateral PI controller adjusts the X command to maintain that setpoint during descent. Table~\ref{tab:gains} summarizes the gain settings and observed feedback responses.
 
 \begin{table}[!htbp]
 \small\centering
@@ -356,34 +355,34 @@ Proportional & Integral & Reported observation\\
 0.20 & 0.10 & Similar visible oscillation to the smaller integral setting; value shown on the gain-panel snapshot.\\
 \bottomrule
 \end{tabularx}
-\caption[Gain tuning trials]{\review{Gain settings and observed feedback responses. The tuning panel showed zero derivative and filter entries.}}
+\caption[Gain tuning trials]{Gain settings and observed feedback responses. The tuning panel showed zero derivative and filter entries.}
 \label{tab:gains}
 \end{table}
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
-\review{Figure~\ref{fig:descent} shows the commanded X--Z trajectory and signed torsional amplitude error during a downward scan. The highlighted interval starts at a point chosen visually after the transient. The median absolute feedback error was \(3.4\mv\). The commands corresponded to \(1.75\,\mu\mathrm{m}\) of lateral displacement and \(0.32\,\mu\mathrm{m}\) of descent.}\par\medskip
+Figure~\ref{fig:descent} shows the commanded X--Z trajectory and signed torsional amplitude error during a downward scan. The highlighted interval starts at a point chosen visually after the transient. The median absolute feedback error was \(3.4\mv\). The commands corresponded to \(1.75\,\mu\mathrm{m}\) of lateral displacement and \(0.32\,\mu\mathrm{m}\) of descent.\par\medskip
 
 \centering
 \captionsetup{hypcap=false}
 \includegraphics[width=\linewidth]{descent_run_b_command.pdf}
-\captionof{figure}[Commanded trajectory and feedback error during descent]{\review{Downward scan with an unmodified AR5T-NCHR. (a) Lateral displacement and depth from the digitized scanner commands and their measured calibration. The origin is the first shared chart index. Depth is magnified. (b) Signed amplitude error. The traces were aligned by chart index at \(1\,\mathrm{ms}\) per recorded iteration. Gray marks the transient; teal marks the same interval in both panels.}}
+\captionof{figure}[Commanded trajectory and feedback error during descent]{Downward scan with an unmodified AR5T-NCHR. (a) Lateral displacement and depth from the scanner commands and their measured calibration. The origin is the first shared chart index. Depth is magnified. (b) Signed amplitude error. The traces were aligned by chart index at \(1\,\mathrm{ms}\) per recorded iteration. Gray marks the transient; teal marks the same interval in both panels.}
 \label{fig:descent}
 \end{minipage}\par\medskip
 
 \begin{samepage}
-\review{The lateral command in Fig.~\ref{fig:descent}(a) increased by about \(0.43\,\mu\mathrm{m}\) as the commanded depth went from \(0.30\) to \(0.31\,\mu\mathrm{m}\). The amplitude error stayed within \(4\mv\) of zero, indicating that the amplitude remained near its setpoint during the rapid lateral correction.}\par
+The lateral command in Fig.~\ref{fig:descent}(a) increased by about \(0.43\,\mu\mathrm{m}\) as the commanded depth went from \(0.30\) to \(0.31\,\mu\mathrm{m}\). The amplitude error stayed within \(4\mv\) of zero, indicating that the amplitude remained near its setpoint during the rapid lateral correction.\par
 \end{samepage}
 
 \section{From lateral tracking to sidewall geometry}
 
-\review{A nearly linear trajectory in calibrated X and Z position readbacks could be consistent with an approximately planar sloped wall.} Scanner cross coupling, drift, or a changing probe contact point could also produce a trend. The supplied SEM views (Fig.~\ref{fig:semwall}) show stretches of wall outline that are locally straight or slanted in projection but no unambiguous vertical feature for registration with an AFM line. The images do not provide a calibrated reference slope or rule out smaller wall features.
+A nearly linear trajectory in calibrated X and Z position readbacks could be consistent with an approximately planar sloped wall. Scanner cross coupling, drift, or a changing probe contact point could also produce a trend. The supplied SEM views (Fig.~\ref{fig:semwall}) show stretches of wall outline that are locally straight or slanted in projection but no unambiguous vertical feature for registration with an AFM line. The images do not provide a calibrated reference slope or rule out smaller wall features.
 
 A wall-line analysis requires synchronized, calibrated lateral (X-axis) and vertical (Z-axis) positions. For a locally planar wall, a fit $x(z)=x_0+b(z-z_0)$ gives an apparent tilt from vertical of $\arctan(|b|)$, provided both axes are expressed in the same length units. Only intervals with valid lock and no actuator saturation should be used. Repeated passes at a fixed Y-axis coordinate test repeatability, and a Z-axis ramp away from the wall helps identify apparent lateral motion due to scanner coupling. Sidewall geometry can be inferred only when the registered trajectory represents the wall rather than a varying probe contact point or instrument artifact \cite{Dixson2018}. Repeating validated vertical lines at successive Y-axis positions would provide samples for an areal map $x(y,z)$.
 
 \section{FIB fabrication of platinum-modified probes}
 
-{\emergencystretch=3em \review{The probe tips were modified by platinum deposition and FIB milling to improve lateral resolution and trench access. Both trials used a Scios~2 HiVac dual-beam FIB/SEM system. On the Multi75GD-G, milling formed a platinum head on a narrow neck. The head had a diameter of \(0.5\,\mu\mathrm{m}\) in the SEM side view (Fig.~\ref{fig:pt}(a)). The platinum extension on the AR5T-NCHR was \(0.6\,\mu\mathrm{m}\) wide (Fig.~\ref{fig:pt}(b)).}\par}
+{\emergencystretch=3em The probe tips were modified by platinum deposition and FIB milling to improve lateral resolution and trench access. Both trials used a Scios~2 HiVac dual-beam FIB/SEM system. On the Multi75GD-G, milling formed a platinum head on a narrow neck. The head had a diameter of \(0.5\,\mu\mathrm{m}\) in the SEM side view (Fig.~\ref{fig:pt}(a)). The platinum extension on the AR5T-NCHR was \(0.6\,\mu\mathrm{m}\) wide (Fig.~\ref{fig:pt}(b)).\par}
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -397,7 +396,7 @@ A wall-line analysis requires synchronized, calibrated lateral (X-axis) and vert
 \centering \textbf{(b) AR5T-NCHR}\\[4pt]
 \includegraphics[width=\linewidth,height=1.75in,keepaspectratio]{pt_ar5t_full_frame_clean.png}
 \end{minipage}
-\captionof{figure}[FIB platinum deposition on two probe types]{Modified probes for lateral interaction: (a) side-view SEM of the Pt head deposited and milled on a Multi75GD-G (5 $\mu$m scale bar); (b) \review{SEM of the Pt extension deposited on an AR5T-NCHR (1 \(\mu\mathrm{m}\) scale bar).}}
+\captionof{figure}[FIB platinum deposition on two probe types]{Modified probes for lateral interaction: (a) side-view SEM of the Pt head deposited and milled on a Multi75GD-G (5 $\mu$m scale bar); (b) SEM of the Pt extension deposited on an AR5T-NCHR (1 \(\mu\mathrm{m}\) scale bar).}
 \label{fig:pt}
 \end{minipage}\par\medskip
 
@@ -457,7 +456,7 @@ The next step is to confirm board and fixture connectivity, then document the co
 
 Tapping-mode AFM with the AR5T-NCHR resolved a floor plateau at an apparent depth of \(1.63\,\mu\mathrm{m}\). A narrower cut in the same scan turned upward about \(0.16\,\mu\mathrm{m}\) above the plateau, and a second, narrower scan had a median reached depth of \(1.06\,\mu\mathrm{m}\) without a resolved plateau. These results show how the measured depth varies with apparent opening under the chosen scan conditions. Independent dimensions are needed to establish a physical aspect ratio or a minimum opening for full access.
 
-\review{With an unmodified AR5T-NCHR, the controller regulated torsional amplitude at fixed height and kept the error near zero while adjusting the lateral command during descent.} A calibrated synchronized $x(z)$ trace and repeatability checks are needed to establish a wall profile. Separately, fabrication trials produced Pt-modified tip geometries on Multi75GD-G and AR5T-NCHR probes; successful scan-down feedback with these modified probes remains to be demonstrated.
+With an unmodified AR5T-NCHR, the controller regulated torsional amplitude at fixed height and kept the error near zero while adjusting the lateral command during descent. A calibrated synchronized $x(z)$ trace and repeatability checks are needed to establish a wall profile. Separately, fabrication trials produced Pt-modified tip geometries on Multi75GD-G and AR5T-NCHR probes; successful scan-down feedback with these modified probes remains to be demonstrated.
 
 The SMM system for subsurface inspection reached board fabrication and component soldering. The next steps are to complete the probe bond, obtain a reproducible impedance match, and verify electrical contrast on a reference specimen before testing for buried defects.
 
