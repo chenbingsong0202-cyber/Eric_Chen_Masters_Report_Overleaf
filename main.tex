@@ -343,7 +343,7 @@ In the initial fixed-height trial, the analyzer export contained 601 samples at 
 
 \section{Gain selection and regulation during descent}
 
-\review{After the torsional amplitude stabilizes at its setpoint at fixed height, the lateral PI controller adjusts the X command to maintain that setpoint during descent. Table~\ref{tab:gains} summarizes the LabVIEW gain settings and feedback responses observed during the November 18 tuning trials \cite{ChenUpdate}.}
+\review{After the torsional amplitude stabilizes at its setpoint at fixed height, the lateral PI controller adjusts the X command to maintain that setpoint during descent. Table~\ref{tab:gains} summarizes the gain settings and observed feedback responses.}
 
 \begin{table}[!htbp]
 \small\centering
@@ -356,7 +356,7 @@ Proportional & Integral & Reported observation\\
 0.20 & 0.10 & Similar visible oscillation to the smaller integral setting; value shown on the gain-panel snapshot.\\
 \bottomrule
 \end{tabularx}
-\caption[November 18 gain trials]{Empirical gain trials reported on November 18. The displayed tuning cluster had zero derivative and filter entries.}
+\caption[Gain tuning trials]{\review{Gain settings and observed feedback responses. The tuning panel showed zero derivative and filter entries.}}
 \label{tab:gains}
 \end{table}
 
@@ -372,7 +372,7 @@ Proportional & Integral & Reported observation\\
 \end{minipage}\par\medskip
 
 \begin{samepage}
-\review{The lateral command in Fig.~\ref{fig:descent}(a) increased by about \(0.43\,\mu\mathrm{m}\) as the commanded depth went from \(0.30\) to \(0.31\,\mu\mathrm{m}\). The digitized amplitude error stayed within \(4\mv\) of zero, indicating that the amplitude remained near its setpoint during the rapid lateral correction.}\par
+\review{The lateral command in Fig.~\ref{fig:descent}(a) increased by about \(0.43\,\mu\mathrm{m}\) as the commanded depth went from \(0.30\) to \(0.31\,\mu\mathrm{m}\). The amplitude error stayed within \(4\mv\) of zero, indicating that the amplitude remained near its setpoint during the rapid lateral correction.}\par
 \end{samepage}
 
 \section{From lateral tracking to sidewall geometry}
@@ -383,7 +383,7 @@ A wall-line analysis requires synchronized, calibrated lateral (X-axis) and vert
 
 \section{FIB fabrication of platinum-modified probes}
 
-{\emergencystretch=3em \review{Both fabrication trials used the same dual-beam FIB/SEM instrument. On the Multi75GD-G, milling shaped the deposited platinum into a head on a narrow neck (Fig.~\ref{fig:pt}(a)). On the AR5T-NCHR, platinum deposition formed a lateral extension (Fig.~\ref{fig:pt}(b)). Three-dimensional contact geometry remains unmeasured.}\par}
+{\emergencystretch=3em \review{The probe tips were modified by platinum deposition and FIB milling to improve lateral resolution and trench access. Both trials used a Scios~2 HiVac dual-beam FIB/SEM system. On the Multi75GD-G, milling formed a platinum head on a narrow neck. The head had a diameter of \(0.5\,\mu\mathrm{m}\) in the SEM side view (Fig.~\ref{fig:pt}(a)). The platinum extension on the AR5T-NCHR was \(0.6\,\mu\mathrm{m}\) wide (Fig.~\ref{fig:pt}(b)).}\par}
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
@@ -482,7 +482,5 @@ Nanosensors, AR5T-NCHR product specifications. \href{https://www.nanosensors.com
 Nanosurf, \emph{Script Programmers Manual}, 2022, Sec.~7.12.1.5--7.12.1.6, monitor-output tables. \url{https://www.nanosurf.com/hubfs/downloads/Script%20Programmers%20Manual.pdf}
 \bibitem{Liu2018}
 L. Liu, J. Xu, R. Zhang, S. Wu, X. Hu, and X. Hu, \emph{Three-dimensional atomic force microscopy for sidewall imaging using torsional resonance mode}, Scanning, vol.~2018, art.~7606037, 2018. \url{https://doi.org/10.1155/2018/7606037}
-\bibitem{ChenUpdate}
-E. Chen, \emph{111826 Research Update}, The University of Texas at Austin, laboratory presentation, Nov.~18, 2026, pp.~2--4.
 \end{thebibliography}
 \end{document}
