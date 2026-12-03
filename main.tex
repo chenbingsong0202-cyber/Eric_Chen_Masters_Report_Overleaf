@@ -159,19 +159,28 @@ In tapping mode, the photothermally excited cantilever oscillates near a flexura
 
 \review{Tapping measurements used the AR5T-NCHR silicon probe shown in Fig.~\ref{fig:ar5t}. The manufacturer specifies a high-aspect-ratio section longer than \(2\,\mu\mathrm{m}\), a typical half-cone angle below \(5^\circ\) at that depth, and a \(13^\circ\) tilt to compensate for the cantilever mount.} \textcolor{red}{\cite{NanosensorsAR5T}} \review{[Earlier scan settings moved to the topography figure caption.]}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.63\linewidth,height=3.45in,keepaspectratio]{ar5t_unmodified_sem.png}
+\caption[Unmodified AR5T-NCHR probe]{\review{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}}
+\label{fig:ar5t}
+\end{figure}
+
 The topography channel is a height estimate indexed by raster coordinates. The \emph{Z-Controller Out} channel is the output of the native Z-axis feedback loop. A command expressed in units of length does not give independent position readback. This distinction matters during external scanner control, when the cRIO supplies its own commands. Raw tapping-mode topography is the starting point for the trench-depth analysis; position readback with calibration is used to verify externally commanded Z-axis motion \cite{NanosurfAFM,NanosurfScript}. No specific internal topography-channel implementation is assumed across instrument and software configurations.
 
 \section{Tapping-mode trench topography}
 
-\review{Figure~\ref{fig:trench} shows a narrow central trench and a wider trench at right. The tilted zoom of the wider trench shows a steep height transition and an undulating edge along the trench. Its display scale spans \(1.18\) to \(3.11\,\mu\mathrm{m}\), a range of about \(1.9\,\mu\mathrm{m}\). The SEM views in Fig.~\ref{fig:semwall} show a similarly steep edge with irregularities along the wall. The images were not registered, so the SEM comparison is qualitative.}
+\review{Figure~\ref{fig:trench} shows a narrow central trench and a wider trench at right. The tilted zoom of the wider trench shows a steep height transition and an undulating edge along the trench. Its display scale spans \(1.18\) to \(3.11\,\mu\mathrm{m}\), a range of about \(1.9\,\mu\mathrm{m}\). The SEM views in Fig.~\ref{fig:semwall} show a similarly steep edge with irregularities along the wall.}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.90\linewidth]{trench_pair.png}
-\caption[Earlier tapping-mode trench images]{Earlier tapping-mode views: trench overview with the original profile cursor (left), and detail of the boxed trench-edge region from tilted-sample tapping data (right). Neither image is a torsional measurement. \review{Reported settings for these scans: flexural resonance near \(314\,\mathrm{kHz}\), line rate near \(0.5\,\mathrm{Hz}\), and nominal amplitude setpoint of \(80\%\).}}
+\caption[Earlier tapping-mode trench images]{Earlier tapping-mode views: trench overview with the original profile cursor (left), and detail of the boxed trench-edge region from tilted-sample tapping data (right). Neither image is a torsional measurement. \review{Settings for these scans: flexural resonance near \(314\,\mathrm{kHz}\), line rate near \(0.5\,\mathrm{Hz}\), and nominal amplitude setpoint of \(80\%\).}}
 \label{fig:trench}
+\end{figure}
 
-\vspace{12pt}
+\begin{figure}[!htbp]
+\centering
 \begin{minipage}[b]{0.485\linewidth}
 \centering
 \panel{a}\\[3pt]\includegraphics[width=\linewidth]{wall_sem_detail.png}
@@ -180,33 +189,30 @@ The topography channel is a height estimate indexed by raster coordinates. The \
 \centering
 \panel{b}\\[3pt]\includegraphics[width=\linewidth]{wall_sem_overview.png}
 \end{minipage}
-\caption[SEM reference for the trench sidewall]{\review{SEM reference views of the trench sidewall:} \panel{a} \review{close view with a \(500\,\mathrm{nm}\) scale bar;} \panel{b} \review{wider view with a \(2\,\mu\mathrm{m}\) scale bar. The views are qualitative and have not been tilt corrected or registered to the tapping scan. [Moved from Chapter 3.]}}
+\caption[SEM reference for the trench sidewall]{\review{SEM reference views of the trench sidewall:} \panel{a} \review{close view with a \(500\,\mathrm{nm}\) scale bar;} \panel{b} \review{wider view with a \(2\,\mu\mathrm{m}\) scale bar.}}
 \label{fig:semwall}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.42\linewidth,height=2.30in,keepaspectratio]{ar5t_unmodified_sem.png}
-\caption[Unmodified AR5T-NCHR probe]{\review{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex. The original scale bar is \(10\,\mu\mathrm{m}\).}}
-\label{fig:ar5t}
 \end{figure}
 \newpage
 
 \section{Effect of opening width on trench access}
 \label{sec:trench_access}
 
-Figure~\ref{fig:trench_access} shows two tapping-mode scans of trenches with different opening widths. Both scans used \(200\times200\) samples over \(25\,\mu\mathrm{m}\) across the trench (X-axis) and \(80\,\mu\mathrm{m}\) along it (Y-axis), with nominal sample spacings of \(0.125\) and \(0.400\,\mu\mathrm{m}\), respectively. The line rate was \(0.100\,\mathrm{Hz}\), the drive frequency \(314.373\,\mathrm{kHz}\), and the drive setting \(0.523\,\mathrm{V}\). The detected free amplitude and Z-loop setpoint were \(0.266\) and \(0.160\,\mathrm{V}\), respectively, giving a 60\% setpoint. The topography used internal Z fusion with fast Z excluded.
+\review{Figure~\ref{fig:trench_access} shows two tapping-mode scans with different opening widths. The trench edges in both maps converge as \(Y\) increases. Comparing the first and last quarters of the forward maps, the median width falls from \(5.60\) to \(4.70\,\mu\mathrm{m}\) in Scan~1 and from \(3.91\) to \(2.99\,\mu\mathrm{m}\) in Scan~2.} Both scans used \(200\times200\) samples over \(25\,\mu\mathrm{m}\) across the trench (X-axis) and \(80\,\mu\mathrm{m}\) along it (Y-axis), with nominal sample spacings of \(0.125\) and \(0.400\,\mu\mathrm{m}\), respectively. The line rate was \(0.100\,\mathrm{Hz}\), the drive frequency \(314.373\,\mathrm{kHz}\), and the drive setting \(0.523\,\mathrm{V}\). The detected free amplitude and Z-loop setpoint were \(0.266\) and \(0.160\,\mathrm{V}\), respectively, giving a 60\% setpoint. The topography used internal Z fusion with fast Z excluded.
 
-The analysis used the calibrated \emph{Topography} channel. For each transverse line and each direction, a linear reference fitted to the two outer regions of the top surface (\(x\leq4\,\mu\mathrm{m}\) and \(x\geq20\,\mu\mathrm{m}\)) was subtracted. The apparent width \(w_{0.20}\) is the distance between the two interpolated crossings \(0.20\,\mu\mathrm{m}\) below the top surface. This fixed offset places both crossings below the small height fluctuations on the adjacent top surface and gives a consistent width definition across profiles. Apparent depth \(h_{\mathrm{app}}\) is the median depth of the consecutive native samples within \(50\,\mathrm{nm}\) of the line minimum. A floor-plateau candidate required at least four such samples in each direction and forward/reverse depths agreeing within \(50\,\mathrm{nm}\). The \(50\,\mathrm{nm}\) band exceeded the shoulder residual standard deviation on all lines (at most \(13\,\mathrm{nm}\)).
+The analysis used the calibrated \emph{Topography} channel. For each transverse line and each direction, a linear reference fitted to the two outer regions of the top surface (\(x\leq4\,\mu\mathrm{m}\) and \(x\geq20\,\mu\mathrm{m}\)) was subtracted. The apparent width \(w_{0.20}\) is the distance between the two interpolated crossings \(0.20\,\mu\mathrm{m}\) below the top surface. This fixed offset places both crossings below the small height fluctuations on the adjacent top surface and gives a consistent width definition across profiles. Apparent depth \(h_{\mathrm{app}}\) is the median depth of the consecutive native samples within \(50\,\mathrm{nm}\) of the line minimum. A floor-plateau candidate required at least four such samples in each direction and forward/reverse depths agreeing within \(50\,\mathrm{nm}\).
 
-\begin{figure}[!p]
+\review{The \(50\,\mathrm{nm}\) band was chosen to exceed the height scatter on the leveled top surface, which had a standard deviation of at most \(13\,\mathrm{nm}\). The band allows small fluctuations within a flat floor and remains well below the roughly \(160\,\mathrm{nm}\) gap between cut B and the floor reference. It screens for plateaus and does not specify depth uncertainty.}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
 \centering
+\captionsetup{hypcap=false}
 \includegraphics[width=\linewidth]{trench_access_nhf.pdf}
-\caption[Trench access in two November 11 tapping scans]{Full forward topography maps share the same spatial and height scales. Scan~1 contains the two marked cuts: (A) a resolved floor plateau at \(y=8.2\,\mu\mathrm{m}\) and (B) an early turnback at \(y=77.4\,\mu\mathrm{m}\). Scan~2 provides the narrower comparison. Solid traces show forward data; black dashed traces show the corresponding reverse cuts. The gray dotted line is the scan~1 plateau reference, and filled markers identify the near-bottom forward samples.}
+\captionof{figure}[Trench access in two November 11 tapping scans]{Full forward topography maps share the same spatial and height scales. Scan~1 contains the two marked cuts: (A) a resolved floor plateau at \(y=8.2\,\mu\mathrm{m}\) and (B) an early turnback at \(y=77.4\,\mu\mathrm{m}\). Solid traces show forward data; black dashed traces show the corresponding reverse cuts. The gray dotted line is the scan~1 plateau reference, and filled markers identify the near-bottom forward samples. \review{Every line in Scan~2 turned back above the Scan~1 floor reference in both directions; none of the \(200\) paired lines resolved a floor plateau.}}
 \label{fig:trench_access}
-\end{figure}
 
-\begin{table}[!p]
+\vspace{7pt}
+\begin{minipage}{\linewidth}
 \centering
 \small
 \begin{tabular}{lccc}
@@ -217,9 +223,10 @@ A: Resolved floor & 5.63 / 5.64 & 1.632 / 1.631 & 10 / 10 \\
 B: Early turnback & 4.54 / 4.54 & 1.476 / 1.469 & 1 / 1 \\
 \bottomrule
 \end{tabular}
-\caption[Apparent widths and depths of the selected trench cuts]{Apparent widths and depths of the two cuts marked in Fig.~\ref{fig:trench_access}. Values separated by a slash are forward/reverse. \(n\) counts consecutive native samples in the near-bottom band.}
+\captionof{table}[Apparent widths and depths of the selected trench cuts]{Apparent widths and depths of the two cuts marked in Fig.~\ref{fig:trench_access}. Values separated by a slash are forward/reverse. \(n\) counts consecutive native samples in the near-bottom band.}
 \label{tab:trench_cuts}
-\end{table}
+\end{minipage}
+\end{minipage}
 \clearpage
 
 Scan~1 had 123 of 200 paired lines meeting the plateau criterion. Their median forward depth, \(1.631\,\mu\mathrm{m}\), provides an internal floor reference. Cut A matches it and resolves ten consecutive near-bottom samples in each direction. The narrower cut B has a single lowest sample in each direction and turns upward \(0.155\)--\(0.162\,\mu\mathrm{m}\) above the reference (Table~\ref{tab:trench_cuts}). A single near-bottom pixel alone cannot distinguish a missed floor from a floor too narrow to sample; the depth deficit in both directions is the additional evidence for early turnback here. Across all 200 lines, scan~2 had a smaller median forward apparent width (3.42 versus \(5.16\,\mu\mathrm{m}\) in scan~1) and a smaller median reached depth (1.06 versus \(1.63\,\mu\mathrm{m}\)). None of its 200 paired lines met the plateau criterion.
@@ -277,7 +284,7 @@ Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting befor
 \textbf{(d) Engage the wall and descend}\\[4pt]
 \motionpanel{probe_motion_lock.png}{815}{18}{3}{1227}{621}
 \end{minipage}
-\caption[Probe-motion sequence for torsional sidewall imaging]{Conceptual probe-motion sequence: (a) tap toward the trench, detect the edge, and stop; (b) lift and return to the saved lateral coordinate with clearance; (c) switch to torsional excitation, move inside the opening, and lower the probe; (d) approach the wall along the X-axis (step 6), then descend along the Z-axis with lateral feedback active (step 7). The gold-colored head depicts a platinum modification. The motion path is illustrative; the feedback results in Fig.~\ref{fig:descent} used an unmodified AR5T-NCHR. \review{[All panels aligned at the trench surface; original artwork retained.]}}
+\caption[Probe-motion sequence for torsional sidewall imaging]{Conceptual probe-motion sequence: (a) tap toward the trench, detect the edge, and stop; (b) lift and return to the saved lateral coordinate with clearance; (c) switch to torsional excitation, move inside the opening, and lower the probe; (d) approach the wall along the X-axis (step 6), then descend along the Z-axis with lateral feedback active (step 7). The gold-colored head depicts a platinum modification. The motion path is illustrative. \review{The scan-down experiments used an unmodified AR5T-NCHR.} \review{[All panels aligned at the trench surface; original artwork retained.]}}
 \label{fig:probe_motion}
 \end{figure}
 
