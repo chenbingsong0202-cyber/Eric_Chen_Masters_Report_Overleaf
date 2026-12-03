@@ -1,6 +1,6 @@
 \documentclass[12pt,letterpaper,oneside]{report}
 \usepackage[margin=1in,includefoot,footskip=0.42in]{geometry}
-\usepackage{graphicx,amsmath,booktabs,tabularx,setspace,xcolor}
+\usepackage{graphicx,amsmath,booktabs,tabularx,setspace}
 \usepackage[font={small,singlespacing},labelfont=bf,position=bottom]{caption}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
@@ -44,8 +44,6 @@
 \newcommand{\mv}{\,\mathrm{mV}}
 \newcommand{\vv}{\,\mathrm{V}}
 \newcommand{\panel}[1]{\textbf{(#1)}}
-% Pending review: strip review wrappers and drop bracketed notes upon approval.
-\DeclareRobustCommand{\review}[1]{\textcolor{red}{\MakeUppercase{#1}}}
 % A shared layout grid aligns the original panels without cropping or redrawing.
 \newcommand{\motionpanel}[6]{%
   \begingroup
@@ -84,7 +82,7 @@ The Report Committee for \reportauthor{} certifies that this is the approved ver
 \noindent\hfill\begin{minipage}{0.57\linewidth}
 \textbf{SUPERVISING COMMITTEE:}\\[0.2in]
 \reportadvisor, Supervisor\\
-\othermember\review{, industry advisor}
+\othermember, industry advisor
 \end{minipage}
 \clearpage
 
@@ -157,12 +155,12 @@ Each objective requires different evidence. A tapping map shows the apparent hei
 
 In tapping mode, the photothermally excited cantilever oscillates near a flexural resonance, and the native Z-axis loop adjusts the height to maintain the detected amplitude near a setpoint. During a raster along the X- and Y-axes, the resulting vertical motion supplies height information for topography \cite{NanosurfAFM}.
 
-\review{Tapping measurements used the AR5T-NCHR silicon probe shown in Fig.~\ref{fig:ar5t}. The manufacturer specifies a high-aspect-ratio section longer than \(2\,\mu\mathrm{m}\), a typical half-cone angle below \(5^\circ\) at that depth, and a \(13^\circ\) tilt to compensate for the cantilever mount.} \textcolor{red}{\cite{NanosensorsAR5T}} \review{[Earlier scan settings moved to the topography figure caption.]}
+Tapping measurements used the AR5T-NCHR silicon probe shown in Fig.~\ref{fig:ar5t}. The manufacturer specifies a high-aspect-ratio section longer than \(2\,\mu\mathrm{m}\), a typical half-cone angle below \(5^\circ\) at that depth, and a \(13^\circ\) tilt to compensate for the cantilever mount. \cite{NanosensorsAR5T}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.63\linewidth,height=3.45in,keepaspectratio]{ar5t_unmodified_sem.png}
-\caption[Unmodified AR5T-NCHR probe]{\review{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}}
+\caption[Unmodified AR5T-NCHR probe]{Side-view SEM of an unmodified AR5T-NCHR. The slender high-aspect-ratio section extends from the wider silicon tip body toward the apex.}
 \label{fig:ar5t}
 \end{figure}
 
@@ -170,12 +168,12 @@ The topography channel is a height estimate indexed by raster coordinates. The \
 
 \section{Tapping-mode trench topography}
 
-\review{Figure~\ref{fig:trench} shows a narrow central trench and a wider trench at right. The tilted zoom of the wider trench shows a steep height transition and an undulating edge along the trench. Its display scale spans \(1.18\) to \(3.11\,\mu\mathrm{m}\), a range of about \(1.9\,\mu\mathrm{m}\). The SEM views in Fig.~\ref{fig:semwall} show a similarly steep edge with irregularities along the wall.}
+Figure~\ref{fig:trench} shows a narrow central trench and a wider trench at right. The tilted zoom of the wider trench shows a steep height transition and an undulating edge along the trench. Its display scale spans \(1.18\) to \(3.11\,\mu\mathrm{m}\), a range of about \(1.9\,\mu\mathrm{m}\). The SEM views in Fig.~\ref{fig:semwall} show a similarly steep edge with irregularities along the wall.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.90\linewidth]{trench_pair.png}
-\caption[Earlier tapping-mode trench images]{Earlier tapping-mode views: trench overview with the original profile cursor (left), and detail of the boxed trench-edge region from tilted-sample tapping data (right). Neither image is a torsional measurement. \review{Settings for these scans: flexural resonance near \(314\,\mathrm{kHz}\), line rate near \(0.5\,\mathrm{Hz}\), and nominal amplitude setpoint of \(80\%\).}}
+\caption[Earlier tapping-mode trench images]{Earlier tapping-mode views: trench overview with the original profile cursor (left), and detail of the boxed trench-edge region from tilted-sample tapping data (right). Neither image is a torsional measurement. Settings for these scans: flexural resonance near \(314\,\mathrm{kHz}\), line rate near \(0.5\,\mathrm{Hz}\), and nominal amplitude setpoint of \(80\%\).}
 \label{fig:trench}
 \end{figure}
 
@@ -189,7 +187,7 @@ The topography channel is a height estimate indexed by raster coordinates. The \
 \centering
 \panel{b}\\[3pt]\includegraphics[width=\linewidth]{wall_sem_overview.png}
 \end{minipage}
-\caption[SEM reference for the trench sidewall]{\review{SEM reference views of the trench sidewall:} \panel{a} \review{close view with a \(500\,\mathrm{nm}\) scale bar;} \panel{b} \review{wider view with a \(2\,\mu\mathrm{m}\) scale bar.}}
+\caption[SEM reference for the trench sidewall]{SEM reference views of the trench sidewall: \panel{a} close view with a \(500\,\mathrm{nm}\) scale bar; \panel{b} wider view with a \(2\,\mu\mathrm{m}\) scale bar.}
 \label{fig:semwall}
 \end{figure}
 \newpage
@@ -197,18 +195,18 @@ The topography channel is a height estimate indexed by raster coordinates. The \
 \section{Effect of opening width on trench access}
 \label{sec:trench_access}
 
-\review{Figure~\ref{fig:trench_access} shows two tapping-mode scans with different opening widths. The trench edges in both maps converge as \(Y\) increases. Comparing the first and last quarters of the forward maps, the median width falls from \(5.60\) to \(4.70\,\mu\mathrm{m}\) in Scan~1 and from \(3.91\) to \(2.99\,\mu\mathrm{m}\) in Scan~2.} Both scans used \(200\times200\) samples over \(25\,\mu\mathrm{m}\) across the trench (X-axis) and \(80\,\mu\mathrm{m}\) along it (Y-axis), with nominal sample spacings of \(0.125\) and \(0.400\,\mu\mathrm{m}\), respectively. The line rate was \(0.100\,\mathrm{Hz}\), the drive frequency \(314.373\,\mathrm{kHz}\), and the drive setting \(0.523\,\mathrm{V}\). The detected free amplitude and Z-loop setpoint were \(0.266\) and \(0.160\,\mathrm{V}\), respectively, giving a 60\% setpoint. The topography used internal Z fusion with fast Z excluded.
+Figure~\ref{fig:trench_access} shows two tapping-mode scans with different opening widths. The trench edges in both maps converge as \(Y\) increases. Comparing the first and last quarters of the forward maps, the median width falls from \(5.60\) to \(4.70\,\mu\mathrm{m}\) in Scan~1 and from \(3.91\) to \(2.99\,\mu\mathrm{m}\) in Scan~2. Both scans used \(200\times200\) samples over \(25\,\mu\mathrm{m}\) across the trench (X-axis) and \(80\,\mu\mathrm{m}\) along it (Y-axis), with nominal sample spacings of \(0.125\) and \(0.400\,\mu\mathrm{m}\), respectively. The line rate was \(0.100\,\mathrm{Hz}\), the drive frequency \(314.373\,\mathrm{kHz}\), and the drive setting \(0.523\,\mathrm{V}\). The detected free amplitude and Z-loop setpoint were \(0.266\) and \(0.160\,\mathrm{V}\), respectively, giving a 60\% setpoint. The topography used internal Z fusion with fast Z excluded.
 
 The analysis used the calibrated \emph{Topography} channel. For each transverse line and each direction, a linear reference fitted to the two outer regions of the top surface (\(x\leq4\,\mu\mathrm{m}\) and \(x\geq20\,\mu\mathrm{m}\)) was subtracted. The apparent width \(w_{0.20}\) is the distance between the two interpolated crossings \(0.20\,\mu\mathrm{m}\) below the top surface. This fixed offset places both crossings below the small height fluctuations on the adjacent top surface and gives a consistent width definition across profiles. Apparent depth \(h_{\mathrm{app}}\) is the median depth of the consecutive native samples within \(50\,\mathrm{nm}\) of the line minimum. A floor-plateau candidate required at least four such samples in each direction and forward/reverse depths agreeing within \(50\,\mathrm{nm}\).
 
-\review{The \(50\,\mathrm{nm}\) band was chosen to exceed the height scatter on the leveled top surface, which had a standard deviation of at most \(13\,\mathrm{nm}\). The band allows small fluctuations within a flat floor and remains well below the roughly \(160\,\mathrm{nm}\) gap between cut B and the floor reference. It screens for plateaus and does not specify depth uncertainty.}
+The \(50\,\mathrm{nm}\) band was chosen to exceed the height scatter on the leveled top surface, which had a standard deviation of at most \(13\,\mathrm{nm}\). The band allows small fluctuations within a flat floor and remains well below the roughly \(160\,\mathrm{nm}\) gap between cut B and the floor reference. It screens for plateaus and does not specify depth uncertainty.
 
 \par\medskip\noindent
 \begin{minipage}{\linewidth}
 \centering
 \captionsetup{hypcap=false}
 \includegraphics[width=\linewidth]{trench_access_nhf.pdf}
-\captionof{figure}[Trench access in two November 11 tapping scans]{Full forward topography maps share the same spatial and height scales. Scan~1 contains the two marked cuts: (A) a resolved floor plateau at \(y=8.2\,\mu\mathrm{m}\) and (B) an early turnback at \(y=77.4\,\mu\mathrm{m}\). Solid traces show forward data; black dashed traces show the corresponding reverse cuts. The gray dotted line is the scan~1 plateau reference, and filled markers identify the near-bottom forward samples. \review{Every line in Scan~2 turned back above the Scan~1 floor reference in both directions; none of the \(200\) paired lines resolved a floor plateau.}}
+\captionof{figure}[Trench access in two November 11 tapping scans]{Full forward topography maps share the same spatial and height scales. Scan~1 contains the two marked cuts: (A) a resolved floor plateau at \(y=8.2\,\mu\mathrm{m}\) and (B) an early turnback at \(y=77.4\,\mu\mathrm{m}\). Solid traces show forward data; black dashed traces show the corresponding reverse cuts. The gray dotted line is the scan~1 plateau reference, and filled markers identify the near-bottom forward samples. Every line in Scan~2 turned back above the Scan~1 floor reference in both directions; none of the \(200\) paired lines resolved a floor plateau.}
 \label{fig:trench_access}
 
 \vspace{7pt}
@@ -284,7 +282,7 @@ Figure~\ref{fig:probe_motion} shows the probe path in an end view. Lifting befor
 \textbf{(d) Engage the wall and descend}\\[4pt]
 \motionpanel{probe_motion_lock.png}{815}{18}{3}{1227}{621}
 \end{minipage}
-\caption[Probe-motion sequence for torsional sidewall imaging]{Conceptual probe-motion sequence: (a) tap toward the trench, detect the edge, and stop; (b) lift and return to the saved lateral coordinate with clearance; (c) switch to torsional excitation, move inside the opening, and lower the probe; (d) approach the wall along the X-axis (step 6), then descend along the Z-axis with lateral feedback active (step 7). The gold-colored head depicts a platinum modification. The motion path is illustrative. \review{The scan-down experiments used an unmodified AR5T-NCHR.} \review{[All panels aligned at the trench surface; original artwork retained.]}}
+\caption[Probe-motion sequence for torsional sidewall imaging]{Conceptual probe-motion sequence: (a) tap toward the trench, detect the edge, and stop; (b) lift and return to the saved lateral coordinate with clearance; (c) switch to torsional excitation, move inside the opening, and lower the probe; (d) approach the wall along the X-axis (step 6), then descend along the Z-axis with lateral feedback active (step 7). The gold-colored head depicts a platinum modification. The motion path is illustrative. The scan-down experiments used an unmodified AR5T-NCHR.}
 \label{fig:probe_motion}
 \end{figure}
 
@@ -311,7 +309,7 @@ A single torsional mode can be approximated by a driven, damped rotational oscil
 \end{align}
 Here $\Theta$ is the steady angular amplitude and $\omega_0$ is the undamped natural angular frequency. The lateral oscillation of the apex is approximately $\ell\Theta$ for an effective lever arm $\ell$ from the torsional axis. Near a wall, changes in effective stiffness or damping can change the amplitude at a fixed drive frequency. This provides the basis for torsional-amplitude sensing \cite{Liu2018}; it does not establish a universal relation between detector voltage and wall separation.
 
-An unmodified AR5T-NCHR was used for the fixed-height and scan-down control tests. \review{A free-probe sweep identified a torsional-response peak at \(2.4445\,\mathrm{MHz}\) for that configuration. [Torsional-sweep figure removed.]} The amplitude is retained in detector units because torsional displacement sensitivity was not established.
+An unmodified AR5T-NCHR was used for the fixed-height and scan-down control tests. A free-probe sweep identified a torsional-response peak at \(2.4445\,\mathrm{MHz}\) for that configuration. The amplitude is retained in detector units because torsional displacement sensitivity was not established.
 
 For a measured amplitude proxy $A$, free baseline $A_0$ in the same channel, and setpoint fraction $\alpha$, the controller uses
 \begin{equation}
@@ -359,12 +357,12 @@ The left and middle panels of the update show two separate scan-down runs with a
 \begin{figure}[!tb]
 \centering
 \begin{minipage}[b]{0.485\linewidth}\centering
-\panel{a} \review{Run A}\\[3pt]\includegraphics[width=\linewidth]{descent_a_elapsed.pdf}
+\panel{a} Run A\\[3pt]\includegraphics[width=\linewidth]{descent_a_elapsed.pdf}
 \end{minipage}\hfill
 \begin{minipage}[b]{0.485\linewidth}\centering
-\panel{b} \review{Run B}\\[3pt]\includegraphics[width=\linewidth]{descent_b_elapsed.pdf}
+\panel{b} Run B\\[3pt]\includegraphics[width=\linewidth]{descent_b_elapsed.pdf}
 \end{minipage}
-\caption[Separate runs during vertical descent]{Selected charts from two scan-down runs with the unmodified AR5T-NCHR, corresponding to the left and middle panels of the November 18 update. \review{All twelve traces were digitized from the original chart images. Each horizontal axis is elapsed time from the start of that chart window at a nominal interval of \(1\,\mathrm{ms}\) per recorded loop iteration. Shading indicates the visible trace band in the source chart. The separate chart windows need not begin at the same iteration.}}
+\caption[Separate runs during vertical descent]{Selected charts from two scan-down runs with the unmodified AR5T-NCHR, corresponding to the left and middle panels of the November 18 update. All twelve traces were digitized from the original chart images. Each horizontal axis is elapsed time from the start of that chart window at a nominal interval of \(1\,\mathrm{ms}\) per recorded loop iteration. Shading indicates the visible trace band in the source chart. The separate chart windows need not begin at the same iteration.}
 \label{fig:descent}
 \end{figure}
 
@@ -470,7 +468,7 @@ J.-Y. Shan, N. Morrison, S.-D. Chen, F. Wang, and E. Y. Ma, \emph{Johnson-noise-
 \bibitem{NanosurfAFM}
 Nanosurf, \emph{How does AFM work?}, technical overview. \url{https://www.nanosurf.com/en/support/how-does-afm-work}
 \bibitem{NanosensorsAR5T}
-\review{Nanosensors, AR5T-NCHR product specifications.} \href{https://www.nanosensors.com/high-aspect-ratio-tilted-non-contact-tapping-mode-high-resonance-frequency-reflex-coating-afm-tip-AR5T-NCHR}{\review{Product page.}}
+Nanosensors, AR5T-NCHR product specifications. \href{https://www.nanosensors.com/high-aspect-ratio-tilted-non-contact-tapping-mode-high-resonance-frequency-reflex-coating-afm-tip-AR5T-NCHR}{Product page.}
 \bibitem{NanosurfScript}
 Nanosurf, \emph{Script Programmers Manual}, 2022, Sec.~7.12.1.5--7.12.1.6, monitor-output tables. \url{https://www.nanosurf.com/hubfs/downloads/Script%20Programmers%20Manual.pdf}
 \bibitem{Liu2018}
